@@ -1,2 +1,5 @@
 # Local secrets written by `elevenlabs onboard`
 /.env
+
+# HyperFrames working files (snapshots, check reports)
+.hyperframes/

@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s12-shk { position: absolute; inset: 0; }
+    #s12-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(255,190,40,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div id="s12-shk"><div class="goldbg"></div><div id="s12-sp0" class="spark" style="left:515px;top:1252px;width:6.3px;height:6.3px"></div><div id="s12-sp1" class="spark" style="left:415px;top:638px;width:7.1px;height:7.1px"></div><div id="s12-sp2" class="spark" style="left:598px;top:1258px;width:3.7px;height:3.7px"></div><div id="s12-sp3" class="spark" style="left:946px;top:294px;width:7.1px;height:7.1px"></div><div id="s12-sp4" class="spark" style="left:377px;top:847px;width:7.2px;height:7.2px"></div><div id="s12-sp5" class="spark" style="left:955px;top:1014px;width:3.5px;height:3.5px"></div><div id="s12-sp6" class="spark" style="left:153px;top:877px;width:3.7px;height:3.7px"></div><div id="s12-sp7" class="spark" style="left:204px;top:1315px;width:3.3px;height:3.3px"></div><div id="s12-sp8" class="spark" style="left:441px;top:870px;width:6.0px;height:6.0px"></div><div id="s12-sp9" class="spark" style="left:70px;top:1362px;width:7.8px;height:7.8px"></div><div id="s12-sp10" class="spark" style="left:396px;top:781px;width:6.5px;height:6.5px"></div><div id="s12-sp11" class="spark" style="left:275px;top:781px;width:5.6px;height:5.6px"></div><div id="s12-sp12" class="spark" style="left:68px;top:1516px;width:5.2px;height:5.2px"></div><div id="s12-sp13" class="spark" style="left:467px;top:821px;width:6.9px;height:6.9px"></div><div id="s12-sp14" class="spark" style="left:218px;top:1313px;width:3.2px;height:3.2px"></div><div id="s12-sp15" class="spark" style="left:677px;top:283px;width:5.3px;height:5.3px"></div><div id="s12-sp16" class="spark" style="left:516px;top:1734px;width:5.4px;height:5.4px"></div><div id="s12-sp17" class="spark" style="left:964px;top:783px;width:3.9px;height:3.9px"></div><div id="s12-sp18" class="spark" style="left:47px;top:629px;width:6.9px;height:6.9px"></div><div id="s12-sp19" class="spark" style="left:49px;top:264px;width:6.1px;height:6.1px"></div><div id="s12-sp20" class="spark" style="left:544px;top:238px;width:4.6px;height:4.6px"></div><div id="s12-sp21" class="spark" style="left:679px;top:567px;width:5.6px;height:5.6px"></div><div id="s12-sp22" class="spark" style="left:303px;top:1715px;width:7.5px;height:7.5px"></div><div id="s12-sp23" class="spark" style="left:913px;top:645px;width:7.7px;height:7.7px"></div><div id="s12-sp24" class="spark" style="left:745px;top:543px;width:4.4px;height:4.4px"></div><div id="s12-sp25" class="spark" style="left:734px;top:411px;width:7.4px;height:7.4px"></div><div id="s12-sp26" class="spark" style="left:475px;top:1767px;width:5.8px;height:5.8px"></div><div id="s12-sp27" class="spark" style="left:1002px;top:1417px;width:5.1px;height:5.1px"></div><div id="s12-sp28" class="spark" style="left:829px;top:1128px;width:4.7px;height:4.7px"></div><div id="s12-sp29" class="spark" style="left:603px;top:227px;width:6.6px;height:6.6px"></div><div id="s12-pw" class="prodw" style="top:300px;height:440px;left:120px;width:660px"><img id="s12-prod" class="prod" src="assets/img/produk-botol.png" alt="" /></div><div id="s12-badge" class="badge"><div class="badge-t">JIMAT<br/><b>20%</b></div></div><div id="s12-p1" class="pline" style="top:770px">1 BOTOL <span class="acc-g">RM69</span></div><div id="s12-p2" class="pline" style="top:850px">2 BOTOL <span class="strike">RM138</span></div><div id="s12-p3" class="pbig" style="top:925px">RM110</div><div id="s12-cta" class="cta" style="top:1110px"><div id="s12-ctai" class="cta-i"><svg class="basket" viewBox="0 0 64 64"><path d="M8 24h48l-6 30H14Z" fill="#111" /><path d="M20 24 28 8M44 24 36 8" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M22 32v14M32 32v14M42 32v14" stroke="#ffd000" stroke-width="4" stroke-linecap="round"/></svg><span>TEKAN BEG KUNING</span></div></div></div>
+    
+    <div id="s12-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s12-prod", {scale: 0.6, opacity: 0}, {scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)"}, 0.02);
+    tl.to("#s12-prod", {scale: 1.05, duration: 8.710, ease: "none"}, 0.5);
+    tl.fromTo("#s12-p1", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: 0.25, ease: "power3.out"}, 0.800);
+    tl.fromTo("#s12-p2", {opacity: 0, x: 60}, {opacity: 1, x: 0, duration: 0.25, ease: "power3.out"}, 2.190);
+    tl.fromTo("#s12-badge", {scale: 0, rotation: -40, opacity: 0}, {scale: 1, rotation: -12, opacity: 1, duration: 0.35, ease: "back.out(2.2)"}, 3.160);
+    tl.fromTo("#s12-p3", {opacity: 0, scale: 2.2}, {opacity: 1, scale: 1, duration: 0.3, ease: "power4.out"}, 4.120);
+    tl.fromTo("#s12-shk", {x: 0}, {keyframes: [{x: -12, duration: 0.04}, {x: 10, duration: 0.04}, {x: -5, duration: 0.04}, {x: 0, duration: 0.05}]}, 4.400);
+    tl.fromTo("#s12-ctai", {opacity: 0, y: 40, scale: 0.8}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)"}, 5.360);
+    tl.to("#s12-ctai", {scale: 1.07, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3}, 5.710);
+    tl.fromTo("#s12-sp0", {y: 0, opacity: 0}, {y: -180, opacity: 0.26, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp1", {y: 0, opacity: 0}, {y: -333, opacity: 0.64, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp2", {y: 0, opacity: 0}, {y: -263, opacity: 0.36, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp3", {y: 0, opacity: 0}, {y: -161, opacity: 0.70, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp4", {y: 0, opacity: 0}, {y: -145, opacity: 0.29, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp5", {y: 0, opacity: 0}, {y: -416, opacity: 0.87, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp6", {y: 0, opacity: 0}, {y: -228, opacity: 0.65, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp7", {y: 0, opacity: 0}, {y: -188, opacity: 0.78, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp8", {y: 0, opacity: 0}, {y: -273, opacity: 0.50, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp9", {y: 0, opacity: 0}, {y: -413, opacity: 0.68, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp10", {y: 0, opacity: 0}, {y: -329, opacity: 0.32, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp11", {y: 0, opacity: 0}, {y: -367, opacity: 0.58, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp12", {y: 0, opacity: 0}, {y: -285, opacity: 0.39, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp13", {y: 0, opacity: 0}, {y: -169, opacity: 0.61, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp14", {y: 0, opacity: 0}, {y: -217, opacity: 0.47, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp15", {y: 0, opacity: 0}, {y: -198, opacity: 0.43, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp16", {y: 0, opacity: 0}, {y: -408, opacity: 0.36, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp17", {y: 0, opacity: 0}, {y: -350, opacity: 0.84, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp18", {y: 0, opacity: 0}, {y: -236, opacity: 0.41, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp19", {y: 0, opacity: 0}, {y: -415, opacity: 0.90, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp20", {y: 0, opacity: 0}, {y: -360, opacity: 0.79, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp21", {y: 0, opacity: 0}, {y: -274, opacity: 0.66, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp22", {y: 0, opacity: 0}, {y: -185, opacity: 0.44, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp23", {y: 0, opacity: 0}, {y: -284, opacity: 0.70, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp24", {y: 0, opacity: 0}, {y: -211, opacity: 0.69, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp25", {y: 0, opacity: 0}, {y: -258, opacity: 0.41, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp26", {y: 0, opacity: 0}, {y: -315, opacity: 0.85, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp27", {y: 0, opacity: 0}, {y: -305, opacity: 0.84, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp28", {y: 0, opacity: 0}, {y: -243, opacity: 0.73, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-sp29", {y: 0, opacity: 0}, {y: -393, opacity: 0.77, duration: 9.210, ease: "none"}, 0);
+    tl.fromTo("#s12-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s12"] = tl;
+  </script>
+</template>
