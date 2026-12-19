@@ -5,14 +5,14 @@
     #s10-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(255,190,40,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
   </style>
   <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
-    <div id="s10-shk"><div id="s10-bgw" class="bgw"><img id="s10-bg" class="bg" src="assets/img/s10.png" alt="" /></div><div class="shade-top"></div><div class="shade-bot"></div><div id="s10-c1" class="chk" style="left:250px;top:560px"><svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#22c55e" stroke="#000" stroke-width="3"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="s10-c2" class="chk" style="left:700px;top:560px"><svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#22c55e" stroke="#000" stroke-width="3"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div id="s10-shk"><div id="s10-bgw" class="bgw"><video id="s10-vid" class="clip bg" src="assets/clips/s10.mp4" data-start="0" data-duration="2.930" muted playsinline></video></div><div class="shade-top"></div><div class="shade-bot"></div><div id="s10-c1" class="chk" style="left:250px;top:560px"><svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#22c55e" stroke="#000" stroke-width="3"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="s10-c2" class="chk" style="left:700px;top:560px"><svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#22c55e" stroke="#000" stroke-width="3"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     <div id="s10-hl" class="hl clip" data-start="0.2" data-duration="2.730" data-track-index="1"><div id="s10-hli" class="hl-inner" data-layout-allow-overflow style="font-size:84px"><div class="hl-line">SESUAI</div><div class="hl-line"><span class="acc-gr">AUTO & CVT</span></div></div></div>
     <div id="s10-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#s10-bgw", {scale: 1.2599999999999998, y: -90}, {scale: 1.14, y: -90, duration: 0.45, ease: "power3.out"}, 0);
-    tl.to("#s10-bgw", {scale: 1.22, y: -110, duration: 2.480, ease: "none"}, 0.45);
+        tl.fromTo("#s10-bgw", {scale: 1.12}, {scale: 1.02, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s10-bgw", {scale: 1.08, duration: 2.480, ease: "none"}, 0.45);
     tl.fromTo("#s10-c1", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.5)"}, 0.890);
     tl.fromTo("#s10-c2", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.5)"}, 2.450);
     

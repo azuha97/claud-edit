@@ -85,8 +85,8 @@ SCENES = [
     ("s01", "s01.png", "neon", WARN, ["MASUK GEAR", "[r]TERSENTAP?[/r]"], "shake:1.13,3.43"),
     ("s02", "s02.png", "neon", "", ["RPM TINGGI,", "[r]KERETA[/r]", "[r]TAK GERAK![/r]"], "shake:1.1,1.6"),
     ("s03", "s03.png", "neon", "", ["TUKAR MINYAK", "[r]TAK SETTLE![/r]"], ""),
-    ("s04", "s04.png", "blue", WARN, ["OIL SEAL", "[r]KERAS &[/r]", "[r]MENGECUT![/r]"], "fx4"),
-    ("s05", "s05.png", "blue", "", ["TEKANAN", "MINYAK", "[r]BOCOR![/r]"], "fx5"),
+    ("s04", "s04.png", "blue", WARN, ["OIL SEAL", "[r]KERAS &[/r]", "[r]MENGECUT![/r]"], "hlfx"),
+    ("s05", "s05.png", "blue", "", ["TEKANAN", "MINYAK", "[r]BOCOR![/r]"], "hlfx"),
     ("s06", None, "gold", "", ["[g]E3[/g] GEARBOX", "TREATMENT"], "reveal"),
     ("s07", "s07.png", "gold", CHECK, ["OIL SEAL", "[gr]KEMBALI[/gr]", "[gr]KEDAP[/gr]"], ""),
     ("s08", "s08.png", "gold", "", ["GEAR LEMBUT", "[g]TANPA BUKA[/g]", "[g]SKRU[/g]"], ""),
@@ -151,6 +151,21 @@ def bg_block(sid, img, push=False):
     )
     return html, (s0, s1)
 
+
+
+# ---------------------------------------------------------------- Google Flow (Veo) clips
+# per-scene MP4s cut from the Flow downloads (1080x1920, 30fps, no audio); length in seconds
+CLIPS = {"s03": 3.967, "s04": 5.9, "s05": 5.267, "s07": 4.467, "s09": 3.967, "s10": 3.5, "s11": 8.0}
+SHAKE_ON = {"s04": ["keras", "mengecut."], "s05": ["bocor,"]}
+
+
+def clip_block(sid, slot):
+    d = min(slot, CLIPS[sid] - 0.02)
+    return (
+        f'<div id="{sid}-bgw" class="bgw"><video id="{sid}-vid" class="clip bg" src="assets/clips/{sid}.mp4" '
+        f'data-start="0" data-duration="{d:.3f}" muted playsinline></video></div>'
+        f'<div class="shade-top"></div><div class="shade-bot"></div>'
+    )
 
 
 # ---------------------------------------------------------------- FX scenes (layered 2.5D)
@@ -310,10 +325,16 @@ def fx_scene(sid, img, extra, dur, abs_start, words):
     return parts, js
 
 
-def scene_file(sid, img, theme, icon, lines, extra, dur, abs_start, words):
+def scene_file(sid, img, theme, icon, lines, extra, dur, abs_start, words, slot=None):
     parts, js = [], []
     push = extra == "push"
-    if extra in FX_SCENES:
+    if sid in CLIPS:
+        parts.append(clip_block(sid, slot or dur))
+        js.append(f'tl.fromTo("#{sid}-bgw", {{scale: 1.12}}, {{scale: 1.02, duration: 0.45, ease: "power3.out"}}, 0);')
+        js.append(f'tl.to("#{sid}-bgw", {{scale: 1.08, duration: {dur - 0.45:.3f}, ease: "none"}}, 0.45);')
+        for w in SHAKE_ON.get(sid, []):
+            js.append(shake_js(sid, words_time(words, w, after=abs_start) - abs_start, 18))
+    elif extra in FX_SCENES:
         p2, j2 = fx_scene(sid, img, extra, dur, abs_start, words)
         parts += p2
         js += j2
@@ -375,7 +396,7 @@ def scene_file(sid, img, theme, icon, lines, extra, dur, abs_start, words):
         for sel, rise, op in spj:
             js.append(f'tl.fromTo("{sel}", {{y: 0, opacity: 0}}, {{y: -{rise:.0f}, opacity: {op:.2f}, duration: {dur:.3f}, ease: "none"}}, 0);')
 
-    if extra in FX_SCENES and lines:
+    if (extra in FX_SCENES or extra == "hlfx") and lines:
         hl = headline_fx_html(sid, icon, lines, dur)
         js += headline_fx_js(sid, lines, dur)
     else:
@@ -524,7 +545,7 @@ def main():
         dur = round(e - s, 3)
         nxt_sid = SCENES[n + 1][0] if n + 1 < len(SCENES) else None
         host_dur = dur + (DISSOLVE if nxt_sid in DISSOLVE_IN else 0)
-        (COMP / f"{sid}.html").write_text(scene_file(sid, img, theme, icon, lines, extra, dur, s, words))
+        (COMP / f"{sid}.html").write_text(scene_file(sid, img, theme, icon, lines, extra, dur, s, words, host_dur))
         hosts.append(
             f'<div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" '
             f'data-start="{s:.3f}" data-duration="{host_dur:.3f}" data-track-index="{1 + n % 2 if nxt_sid in DISSOLVE_IN or sid in DISSOLVE_IN else 1}" data-track-kind="graphics" '
