@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s05-shk { position: absolute; inset: 0; }
+    #s05-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(160,60,255,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div id="s05-shk"><div id="s05-bgw" class="bgw"><video id="s05-vid" class="clip bg" src="assets/clips/s05.mp4" data-start="0" data-duration="7.370" muted playsinline></video></div><div class="shade-top"></div><div class="shade-bot"></div></div>
+    <div id="s05-hl" class="hl clip" data-start="0.2" data-duration="7.170" data-track-index="1"><div class="hl-stack" data-layout-allow-overflow data-layout-allow-overlap style="font-size:77px"><div id="s05-hler" class="hl-echo echo-r" data-layout-ignore><div class="hl-line">DAH LAMA?</div><div class="hl-line"><span class="acc-r">RETAK &</span></div><div class="hl-line"><span class="acc-r">BOCOR!</span></div></div><div id="s05-hlec" class="hl-echo echo-c" data-layout-ignore><div class="hl-line">DAH LAMA?</div><div class="hl-line"><span class="acc-r">RETAK &</span></div><div class="hl-line"><span class="acc-r">BOCOR!</span></div></div><div id="s05-hli" class="hl-inner" data-layout-allow-overflow><div class="hl-line"><svg class="ico" viewBox="0 0 64 64"><path d="M32 4 62 58H2Z" fill="#ffcc00" stroke="#000" stroke-width="3" stroke-linejoin="round"/><rect x="29" y="22" width="6" height="20" rx="2" fill="#000"/><circle cx="32" cy="49" r="3.6" fill="#000"/></svg><span class="ch">D</span><span class="ch">A</span><span class="ch">H</span> <span class="ch">L</span><span class="ch">A</span><span class="ch">M</span><span class="ch">A</span><span class="ch">?</span></div><div class="hl-line"><span class="acc-r"><span class="ch">R</span><span class="ch">E</span><span class="ch">T</span><span class="ch">A</span><span class="ch">K</span> <span class="ch">&</span></span></div><div class="hl-line"><span class="acc-r"><span class="ch">B</span><span class="ch">O</span><span class="ch">C</span><span class="ch">O</span><span class="ch">R</span><span class="ch">!</span></span></div></div></div></div>
+    <div id="s05-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s05-bgw", {scale: 1.12}, {scale: 1.02, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s05-bgw", {scale: 1.08, duration: 6.920, ease: "none"}, 0.45);
+    tl.to("#s05-shk", {keyframes: [{x: -18, y: 6, duration: 0.04}, {x: 16, y: -8, duration: 0.04}, {x: -10, y: 4, duration: 0.04}, {x: 6, y: -2, duration: 0.04}, {x: 0, y: 0, duration: 0.05}]}, 5.100);
+    tl.to("#s05-shk", {keyframes: [{x: -18, y: 6, duration: 0.04}, {x: 16, y: -8, duration: 0.04}, {x: -10, y: 4, duration: 0.04}, {x: 6, y: -2, duration: 0.04}, {x: 0, y: 0, duration: 0.05}]}, 6.550);
+    tl.fromTo("#s05-hli .ch", {opacity: 0, y: 16, filter: "blur(9px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, stagger: 0.022, ease: "power2.out"}, 0.2);
+    tl.set("#s05-hler", {opacity: 0, x: 0}, 0);
+    tl.to("#s05-hler", {keyframes: [{opacity: 0.85, x: -9, duration: 0.05}, {opacity: 0.35, x: 5, duration: 0.05}, {opacity: 0.7, x: -6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 0.490);
+    tl.to("#s05-hler", {keyframes: [{opacity: 0.85, x: -9, duration: 0.05}, {opacity: 0.35, x: 5, duration: 0.05}, {opacity: 0.7, x: -6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 4.275);
+    tl.set("#s05-hlec", {opacity: 0, x: 0}, 0);
+    tl.to("#s05-hlec", {keyframes: [{opacity: 0.85, x: 9, duration: 0.05}, {opacity: 0.35, x: -5, duration: 0.05}, {opacity: 0.7, x: 6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 0.490);
+    tl.to("#s05-hlec", {keyframes: [{opacity: 0.85, x: 9, duration: 0.05}, {opacity: 0.35, x: -5, duration: 0.05}, {opacity: 0.7, x: 6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 4.275);
+    tl.fromTo("#s05-hli", {x: 0}, {keyframes: [{x: -8, duration: 0.03}, {x: 7, duration: 0.03}, {x: 0, duration: 0.03}]}, 4.275);
+    tl.to("#s05-hli", {opacity: 0, x: 14, filter: "blur(6px)", duration: 0.15, ease: "power2.in"}, 7.190);
+    tl.fromTo("#s05-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

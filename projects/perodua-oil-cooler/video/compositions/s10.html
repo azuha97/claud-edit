@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s10-shk { position: absolute; inset: 0; }
+    #s10-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(255,190,40,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-shk"><div class="half" style="top:0px"><div id="s10-hwa" class="bgw"><video id="s10-va" class="clip halfv" src="assets/clips/s10a.mp4" data-start="0" data-duration="3.280" muted playsinline></video></div></div><div class="half" style="top:960px"><div id="s10-hwb" class="bgw"><video id="s10-vb" class="clip halfv" src="assets/clips/s10b.mp4" data-start="0" data-duration="3.280" muted playsinline></video></div></div><div class="divider"></div><div id="s10-lba" class="slbl" style="top:620px"><div class="slbl-1">TUKAR OIL COOLER</div><div class="slbl-2"><svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#22c55e" stroke="#000" stroke-width="3"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="acc-gr">MURAH</span></div></div><div id="s10-lbb" class="slbl" style="top:1060px"><div class="slbl-1">OVERHAUL GEARBOX</div><div class="slbl-2"><svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#ff3b30" stroke="#000" stroke-width="3"/><path d="M21 21l22 22M43 21 21 43" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><span class="acc-r">MAHAL</span></div></div></div>
+    
+    <div id="s10-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s10-hwa", {scale: 1.15}, {scale: 1.04, duration: 3.280, ease: "power1.out"}, 0);
+    tl.fromTo("#s10-hwb", {scale: 1.15}, {scale: 1.04, duration: 3.280, ease: "power1.out"}, 0);
+    tl.fromTo("#s10-lba", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: 0.25, ease: "power4.out"}, 1.350);
+    tl.fromTo("#s10-lbb", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: 0.25, ease: "power4.out"}, 2.140);
+    tl.fromTo("#s10-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

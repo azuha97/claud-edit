@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s11-shk { position: absolute; inset: 0; }
+    #s11-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(255,190,40,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div id="s11-shk"><div id="s11-bgw" class="bgw"><video id="s11-vid" class="clip bg" src="assets/clips/s11.mp4" data-start="0" data-duration="5.920" muted playsinline style="filter: blur(9px) brightness(0.4)"></video></div><div class="shade-top"></div><div class="shade-bot"></div><div class="cta" style="top:720px"><div id="s11-ct0" class="cta-i"><svg class="basket" viewBox="0 0 64 64"><path d="M36 10l20 18-20 18V35C22 35 14 40 8 52c2-16 10-28 28-29Z" fill="#111"/></svg><span>SHARE KAWAN</span></div></div><div class="cta" style="top:890px"><div id="s11-ct1" class="cta-i"><svg class="basket" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#111"/><path d="M32 18v28M18 32h28" stroke="#ffd000" stroke-width="7" stroke-linecap="round"/></svg><span>FOLLOW</span></div></div></div>
+    
+    <div id="s11-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s11-bgw", {scale: 1.12}, {scale: 1.02, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s11-bgw", {scale: 1.08, duration: 5.470, ease: "none"}, 0.45);
+    tl.fromTo("#s11-ct0", {opacity: 0, y: 40, scale: 0.8}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)"}, 0.070);
+    tl.to("#s11-ct0", {scale: 1.07, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1}, 0.420);
+    tl.fromTo("#s11-ct1", {opacity: 0, y: 40, scale: 0.8}, {opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)"}, 1.900);
+    tl.to("#s11-ct1", {scale: 1.07, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1}, 2.250);
+    tl.fromTo("#s11-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

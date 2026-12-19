@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #bgfill { position: absolute; inset: 0; background: #000; }
+      .bgw { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .shade-top { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; background: linear-gradient(#000d, #0000); }
+      .shade-bot { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; background: linear-gradient(#0000, #000c 45%, #000f); }
+      .goldbg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 30% at 50% 28%, #5a3e08 0%, #241803 45%, #000 80%); }
+      .spark { position: absolute; border-radius: 50%; background: #ffcf5a; box-shadow: 0 0 10px 3px #ffb20088; }
+      .flare { position: absolute; left: 240px; top: 450px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #ffd56acc 25%, #0000 70%); opacity: 0; }
+      .prodw { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+      .prod { height: 100%; width: auto;
+        -webkit-mask-image: radial-gradient(ellipse 58% 56% at 50% 50%, #000 62%, #0000 100%);
+                mask-image: radial-gradient(ellipse 58% 56% at 50% 50%, #000 62%, #0000 100%);
+        filter: drop-shadow(0 0 40px #ffb20055); }
+      .hl { position: absolute; left: 120px; width: 660px; bottom: 690px; text-align: center; }
+      .hl-inner { display: inline-block; transform-origin: 50% 100%; }
+      .hl-line { font-family: "Archivo Black", sans-serif; line-height: 1.1; color: #fff; text-transform: uppercase;
+        transform: skewX(-7deg); white-space: nowrap;
+        text-shadow: 0 5px 0 #000, 0 0 14px #000, 0 0 34px #000c; }
+      .ico { width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin-right: 0.18em; }
+      .acc-r { color: #ff5a4f; text-shadow: 0 5px 0 #000, 0 0 22px #ff1a0088, 0 0 34px #000c; }
+      .acc-g { color: #ffc531; text-shadow: 0 5px 0 #000, 0 0 22px #ffb20088, 0 0 34px #000c; }
+      .acc-gr { color: #39e27d; text-shadow: 0 5px 0 #000, 0 0 22px #19c75a88, 0 0 34px #000c; }
+      .cap { position: absolute; left: 120px; width: 740px; top: 300px; text-align: center; overflow: visible; }
+      .cap-inner { display: inline-block; max-width: 740px; transform-origin: 50% 50%; }
+      .cw { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; color: #fff; margin: 0 0.2em;
+        text-shadow: 0 4px 0 #000, 0 0 12px #000, 0 0 26px #00c8ff66; }
+      .cap-ghost { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; color: #8fe3ff; word-spacing: 0.25em; }
+      .hl-stack { position: relative; display: inline-block; }
+      .hl-echo { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; }
+      .hl-echo .hl-line, .hl-echo span { text-shadow: none; }
+      .echo-r .hl-line, .echo-r span { color: #ff2a3a; }
+      .echo-c .hl-line, .echo-c span { color: #20e8ff; }
+      .ch { display: inline-block; }
+      .fx-mask { position: absolute; inset: 0; -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: center; mask-position: center; pointer-events: none; }
+      .fx-glow { background: radial-gradient(ellipse 45% 35% at 32% 47%, #ff6a00ee 0%, #ff3c0088 40%, #0000 75%); mix-blend-mode: screen; opacity: 0; }
+      .fx-sweep { background: linear-gradient(100deg, #0000 42%, #ffffffaa 50%, #0000 58%); background-size: 300% 100%; background-position: 130% 0; mix-blend-mode: screen; }
+      .ember { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fff6c4 0%, #ffb02e 45%, #ff5a00 100%); box-shadow: 0 0 12px 4px #ff6a0099; opacity: 0; }
+      .skw { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+      .sparkline { position: absolute; left: 0; top: -2px; width: 26px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #fff, #ffd060 40%, #ff6a0000); box-shadow: 0 0 8px #ffb000; opacity: 0; }
+      .oil { position: absolute; border-radius: 50% 50% 50% 50% / 60% 60% 42% 42%; background: radial-gradient(circle at 35% 30%, #fff4c0 0%, #ffb21a 22%, #c96a00 65%, #5a2a00 100%); box-shadow: 0 0 10px #ff9a0066; opacity: 0; }
+      .chk { position: absolute; width: 130px; height: 130px; }
+      .chk .ico { width: 130px; height: 130px; margin: 0; }
+      .badge { position: absolute; left: 560px; top: 320px; width: 220px; height: 220px; border-radius: 50%;
+        background: radial-gradient(circle, #fff27a 0%, #ffd000 60%, #ffb000 100%); box-shadow: 0 0 40px #ff9a0099; display: flex; align-items: center; justify-content: center; }
+      .badge-t { font-family: "Archivo Black", sans-serif; color: #140600; text-align: center; font-size: 34px; line-height: 1; }
+      .badge-t b { font-size: 64px; }
+      .pline { position: absolute; left: 120px; width: 660px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 56px; color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill;
+        text-shadow: 0 4px 0 #000, 0 0 18px #000; transform: skewX(-7deg); }
+      .strike { color: #fff; position: relative; }
+      .strike::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: 7px; background: #ff3b30; transform: rotate(-8deg); }
+      .pbig { position: absolute; left: 120px; width: 660px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1; color: #ffc531; -webkit-text-stroke: 4px #000; paint-order: stroke fill;
+        text-shadow: 0 7px 0 #000, 0 0 40px #ffb200aa; }
+      .tag { position: absolute; padding: 12px 22px; border-radius: 12px; font-family: "Archivo Black", sans-serif; font-size: 34px; color: #000; white-space: nowrap; box-shadow: 0 5px 0 #000; }
+      .tag-b { background: #3fc8ff; box-shadow: 0 5px 0 #000, 0 0 26px #3fc8ff99; }
+      .tag-g { background: #ffc531; box-shadow: 0 5px 0 #000, 0 0 26px #ffb20099; }
+      .li { position: absolute; left: 120px; width: 660px; display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-radius: 18px;
+        background: #000b; border: 3px solid #ffffff33; font-family: "Archivo Black", sans-serif; font-size: 38px; color: #fff; white-space: nowrap; }
+      .li .ico { width: 54px; height: 54px; margin: 0; flex: none; }
+      .half { position: absolute; left: 0; width: 1080px; height: 960px; overflow: hidden; }
+      .halfv { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; object-fit: cover; }
+      .divider { position: absolute; left: 0; top: 954px; width: 1080px; height: 12px; background: #ffd000; box-shadow: 0 0 30px #ffd000; }
+      .slbl { position: absolute; left: 120px; width: 660px; text-align: center; font-family: "Archivo Black", sans-serif; color: #fff; text-shadow: 0 5px 0 #000, 0 0 18px #000, 0 0 30px #000; }
+      .slbl-1 { font-size: 44px; transform: skewX(-7deg); }
+      .slbl-2 { font-size: 92px; line-height: 1.05; transform: skewX(-7deg); }
+      .slbl .ico { width: 0.8em; height: 0.8em; }
+      .tipline { position: absolute; left: 120px; width: 660px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 40px; color: #ffd000; text-shadow: 0 4px 0 #000, 0 0 16px #000; }
+      .cta { position: absolute; left: 120px; width: 660px; text-align: center; }
+      .cta-i { display: inline-flex; align-items: center; gap: 18px; padding: 22px 40px; border-radius: 70px; background: #ffd000; box-shadow: 0 0 40px #ffd00099, 0 6px 0 #000;
+        font-family: "Archivo Black", sans-serif; font-size: 40px; color: #111; white-space: nowrap; }
+      .basket { width: 62px; height: 62px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="67.22" data-width="1080" data-height="1920">
+      <div id="bgfill"></div>
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0.000" data-duration="4.300" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="4.300" data-duration="5.280" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="9.580" data-duration="9.220" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="18.800" data-duration="3.740" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05.html" data-start="22.540" data-duration="7.370" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06.html" data-start="29.910" data-duration="5.730" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07.html" data-start="35.640" data-duration="8.580" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+      <div id="s08" data-composition-id="s08" data-composition-src="compositions/s08.html" data-start="44.220" data-duration="6.040" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+      <div id="s09" data-composition-id="s09" data-composition-src="compositions/s09.html" data-start="50.260" data-duration="7.760" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="s10" data-composition-id="s10" data-composition-src="compositions/s10.html" data-start="58.020" data-duration="3.280" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+      <div id="s11" data-composition-id="s11" data-composition-src="compositions/s11.html" data-start="61.300" data-duration="5.920" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="65.120" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <audio id="vo" class="clip" src="assets/audio/vo.mp3" data-start="0" data-duration="64.790" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx0" class="clip" src="assets/audio/sfx/glitch-1.mp3" data-start="0.000" data-duration="1.0" data-track-index="4" data-volume="0.35" data-fade-out="0.25"></audio>
+      <audio id="sfx1" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="4.268" data-duration="0.55" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx2" class="clip" src="assets/audio/sfx/glitch-2.mp3" data-start="9.548" data-duration="0.5" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx3" class="clip" src="assets/audio/sfx/pop.mp3" data-start="12.783" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="14.373" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx5" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="18.768" data-duration="0.55" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx6" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="22.508" data-duration="0.55" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx7" class="clip" src="assets/audio/sfx/glitch-2.mp3" data-start="29.878" data-duration="0.5" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx8" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="31.578" data-duration="2.0" data-track-index="5" data-volume="0.5" data-fade-out="0.25"></audio>
+      <audio id="sfx9" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="35.608" data-duration="0.55" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx10" class="clip" src="assets/audio/sfx/pop.mp3" data-start="37.463" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx11" class="clip" src="assets/audio/sfx/pop.mp3" data-start="39.913" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx12" class="clip" src="assets/audio/sfx/pop.mp3" data-start="41.033" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx13" class="clip" src="assets/audio/sfx/pop.mp3" data-start="42.183" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx14" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="44.188" data-duration="0.55" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx15" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="49.658" data-duration="2.0" data-track-index="5" data-volume="0.5" data-fade-out="0.25"></audio>
+      <audio id="sfx16" class="clip" src="assets/audio/sfx/glitch-2.mp3" data-start="50.228" data-duration="0.5" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx17" class="clip" src="assets/audio/sfx/pop.mp3" data-start="55.213" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx18" class="clip" src="assets/audio/sfx/pop.mp3" data-start="56.053" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx19" class="clip" src="assets/audio/sfx/pop.mp3" data-start="56.773" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx20" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="57.988" data-duration="0.55" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx21" class="clip" src="assets/audio/sfx/pop.mp3" data-start="59.293" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx22" class="clip" src="assets/audio/sfx/pop.mp3" data-start="60.083" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx23" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="61.268" data-duration="0.55" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx24" class="clip" src="assets/audio/sfx/pop.mp3" data-start="61.343" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx25" class="clip" src="assets/audio/sfx/pop.mp3" data-start="63.173" data-duration="0.4" data-track-index="5" data-volume="0.45"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,890 @@
+[
+  {
+    "text": "Honor",
+    "start": 0.07,
+    "end": 0.83,
+    "id": "w0"
+  },
+  {
+    "text": "My",
+    "start": 0.83,
+    "end": 1.09,
+    "id": "w1"
+  },
+  {
+    "text": "V",
+    "start": 1.19,
+    "end": 1.32,
+    "id": "w2"
+  },
+  {
+    "text": "Asia",
+    "start": 1.32,
+    "end": 1.98,
+    "id": "w3"
+  },
+  {
+    "text": "Beza",
+    "start": 2.17,
+    "end": 2.63,
+    "id": "w4"
+  },
+  {
+    "text": "Oto,",
+    "start": 2.63,
+    "end": 3.12,
+    "id": "w5"
+  },
+  {
+    "text": "tahu",
+    "start": 3.37,
+    "end": 3.46,
+    "id": "w6"
+  },
+  {
+    "text": "tak",
+    "start": 3.46,
+    "end": 3.64,
+    "id": "w7"
+  },
+  {
+    "text": "benda",
+    "start": 3.66,
+    "end": 3.97,
+    "id": "w8"
+  },
+  {
+    "text": "ni",
+    "start": 3.97,
+    "end": 4.04,
+    "id": "w9"
+  },
+  {
+    "text": "apa?",
+    "start": 4.1,
+    "end": 4.42,
+    "id": "w10"
+  },
+  {
+    "text": "Ni",
+    "start": 4.42,
+    "end": 4.765,
+    "id": "w11"
+  },
+  {
+    "text": "all",
+    "start": 4.765,
+    "end": 5.11,
+    "id": "w12"
+  },
+  {
+    "text": "cooler",
+    "start": 5.11,
+    "end": 5.84,
+    "id": "w13"
+  },
+  {
+    "text": "gearbox,",
+    "start": 5.84,
+    "end": 6.8,
+    "id": "w14"
+  },
+  {
+    "text": "kecil",
+    "start": 6.8,
+    "end": 7.5,
+    "id": "w15"
+  },
+  {
+    "text": "je",
+    "start": 7.5,
+    "end": 7.68,
+    "id": "w16"
+  },
+  {
+    "text": "tapi",
+    "start": 7.79,
+    "end": 8.03,
+    "id": "w17"
+  },
+  {
+    "text": "kerja",
+    "start": 8.41,
+    "end": 8.79,
+    "id": "w18"
+  },
+  {
+    "text": "dia",
+    "start": 8.79,
+    "end": 9.08,
+    "id": "w19"
+  },
+  {
+    "text": "besar.",
+    "start": 9.13,
+    "end": 9.7,
+    "id": "w20"
+  },
+  {
+    "text": "Dalam",
+    "start": 9.7,
+    "end": 10.265,
+    "id": "w21"
+  },
+  {
+    "text": "dia",
+    "start": 10.265,
+    "end": 10.83,
+    "id": "w22"
+  },
+  {
+    "text": "ada",
+    "start": 10.83,
+    "end": 11.24,
+    "id": "w23"
+  },
+  {
+    "text": "dua",
+    "start": 11.24,
+    "end": 11.66,
+    "id": "w24"
+  },
+  {
+    "text": "laluan,",
+    "start": 11.66,
+    "end": 12.72,
+    "id": "w25"
+  },
+  {
+    "text": "satu",
+    "start": 12.72,
+    "end": 13.09,
+    "id": "w26"
+  },
+  {
+    "text": "air",
+    "start": 13.09,
+    "end": 13.36,
+    "id": "w27"
+  },
+  {
+    "text": "radiator,",
+    "start": 13.36,
+    "end": 14.26,
+    "id": "w28"
+  },
+  {
+    "text": "satu",
+    "start": 14.26,
+    "end": 14.53,
+    "id": "w29"
+  },
+  {
+    "text": "minyak",
+    "start": 14.54,
+    "end": 14.95,
+    "id": "w30"
+  },
+  {
+    "text": "gearbox.",
+    "start": 14.95,
+    "end": 15.48,
+    "id": "w31"
+  },
+  {
+    "text": "Lalu",
+    "start": 15.7,
+    "end": 15.76,
+    "id": "w32"
+  },
+  {
+    "text": "sebelah-menyebelah",
+    "start": 15.77,
+    "end": 17.02,
+    "id": "w33"
+  },
+  {
+    "text": "tapi",
+    "start": 17.02,
+    "end": 17.3,
+    "id": "w34"
+  },
+  {
+    "text": "tak",
+    "start": 17.3,
+    "end": 17.51,
+    "id": "w35"
+  },
+  {
+    "text": "pernah",
+    "start": 17.51,
+    "end": 17.92,
+    "id": "w36"
+  },
+  {
+    "text": "bercampur.",
+    "start": 17.93,
+    "end": 18.62,
+    "id": "w37"
+  },
+  {
+    "text": "Kerja",
+    "start": 18.92,
+    "end": 19.03,
+    "id": "w38"
+  },
+  {
+    "text": "dia",
+    "start": 19.03,
+    "end": 19.28,
+    "id": "w39"
+  },
+  {
+    "text": "jaga",
+    "start": 19.28,
+    "end": 19.61,
+    "id": "w40"
+  },
+  {
+    "text": "suhu",
+    "start": 19.61,
+    "end": 19.93,
+    "id": "w41"
+  },
+  {
+    "text": "minyak",
+    "start": 19.93,
+    "end": 20.41,
+    "id": "w42"
+  },
+  {
+    "text": "gearbox",
+    "start": 20.44,
+    "end": 20.9,
+    "id": "w43"
+  },
+  {
+    "text": "supaya",
+    "start": 21.09,
+    "end": 21.51,
+    "id": "w44"
+  },
+  {
+    "text": "sentiasa",
+    "start": 21.51,
+    "end": 22.17,
+    "id": "w45"
+  },
+  {
+    "text": "ngam.",
+    "start": 22.29,
+    "end": 22.66,
+    "id": "w46"
+  },
+  {
+    "text": "Tapi",
+    "start": 22.66,
+    "end": 23.325,
+    "id": "w47"
+  },
+  {
+    "text": "bila",
+    "start": 23.325,
+    "end": 23.99,
+    "id": "w48"
+  },
+  {
+    "text": "kereta",
+    "start": 23.99,
+    "end": 24.48,
+    "id": "w49"
+  },
+  {
+    "text": "dah",
+    "start": 24.48,
+    "end": 24.87,
+    "id": "w50"
+  },
+  {
+    "text": "berusia,",
+    "start": 24.87,
+    "end": 25.91,
+    "id": "w51"
+  },
+  {
+    "text": "plat",
+    "start": 26.09,
+    "end": 26.19,
+    "id": "w52"
+  },
+  {
+    "text": "dalam",
+    "start": 26.19,
+    "end": 26.5,
+    "id": "w53"
+  },
+  {
+    "text": "dia",
+    "start": 26.5,
+    "end": 26.56,
+    "id": "w54"
+  },
+  {
+    "text": "boleh",
+    "start": 26.67,
+    "end": 26.9,
+    "id": "w55"
+  },
+  {
+    "text": "berkarat,",
+    "start": 27.17,
+    "end": 27.64,
+    "id": "w56"
+  },
+  {
+    "text": "retak",
+    "start": 27.64,
+    "end": 28.15,
+    "id": "w57"
+  },
+  {
+    "text": "atau",
+    "start": 28.23,
+    "end": 28.28,
+    "id": "w58"
+  },
+  {
+    "text": "sil",
+    "start": 28.99,
+    "end": 29.09,
+    "id": "w59"
+  },
+  {
+    "text": "boco.",
+    "start": 29.09,
+    "end": 29.62,
+    "id": "w60"
+  },
+  {
+    "text": "Masa",
+    "start": 30.03,
+    "end": 30.25,
+    "id": "w61"
+  },
+  {
+    "text": "tu",
+    "start": 30.25,
+    "end": 30.4,
+    "id": "w62"
+  },
+  {
+    "text": "air",
+    "start": 30.4,
+    "end": 30.61,
+    "id": "w63"
+  },
+  {
+    "text": "radiator",
+    "start": 30.61,
+    "end": 31.05,
+    "id": "w64"
+  },
+  {
+    "text": "boleh",
+    "start": 31.23,
+    "end": 31.59,
+    "id": "w65"
+  },
+  {
+    "text": "masuk",
+    "start": 31.59,
+    "end": 31.94,
+    "id": "w66"
+  },
+  {
+    "text": "dalam",
+    "start": 32.13,
+    "end": 32.33,
+    "id": "w67"
+  },
+  {
+    "text": "gearbox,",
+    "start": 32.33,
+    "end": 32.95,
+    "id": "w68"
+  },
+  {
+    "text": "minyak",
+    "start": 32.95,
+    "end": 33.4,
+    "id": "w69"
+  },
+  {
+    "text": "gearbox",
+    "start": 33.4,
+    "end": 33.93,
+    "id": "w70"
+  },
+  {
+    "text": "jadi",
+    "start": 33.93,
+    "end": 34.17,
+    "id": "w71"
+  },
+  {
+    "text": "keruh,",
+    "start": 34.23,
+    "end": 34.74,
+    "id": "w72"
+  },
+  {
+    "text": "macam",
+    "start": 34.74,
+    "end": 35.03,
+    "id": "w73"
+  },
+  {
+    "text": "teh",
+    "start": 35.03,
+    "end": 35.17,
+    "id": "w74"
+  },
+  {
+    "text": "tarik.",
+    "start": 35.17,
+    "end": 35.46,
+    "id": "w75"
+  },
+  {
+    "text": "Panda",
+    "start": 35.76,
+    "end": 35.85,
+    "id": "w76"
+  },
+  {
+    "text": "awal,",
+    "start": 35.85,
+    "end": 36.3,
+    "id": "w77"
+  },
+  {
+    "text": "air",
+    "start": 36.3,
+    "end": 36.53,
+    "id": "w78"
+  },
+  {
+    "text": "radiator",
+    "start": 36.53,
+    "end": 37.16,
+    "id": "w79"
+  },
+  {
+    "text": "cepat",
+    "start": 37.16,
+    "end": 37.54,
+    "id": "w80"
+  },
+  {
+    "text": "susut",
+    "start": 37.54,
+    "end": 37.92,
+    "id": "w81"
+  },
+  {
+    "text": "tapi",
+    "start": 37.94,
+    "end": 38.23,
+    "id": "w82"
+  },
+  {
+    "text": "tak",
+    "start": 38.23,
+    "end": 38.4,
+    "id": "w83"
+  },
+  {
+    "text": "nampak",
+    "start": 38.52,
+    "end": 38.77,
+    "id": "w84"
+  },
+  {
+    "text": "boco.",
+    "start": 39.07,
+    "end": 39.6,
+    "id": "w85"
+  },
+  {
+    "text": "Geh",
+    "start": 39.6,
+    "end": 39.99,
+    "id": "w86"
+  },
+  {
+    "text": "lambat",
+    "start": 39.99,
+    "end": 40.42,
+    "id": "w87"
+  },
+  {
+    "text": "masuk,",
+    "start": 40.42,
+    "end": 41.01,
+    "id": "w88"
+  },
+  {
+    "text": "tersentak",
+    "start": 41.11,
+    "end": 41.9,
+    "id": "w89"
+  },
+  {
+    "text": "atau",
+    "start": 42.09,
+    "end": 42.26,
+    "id": "w90"
+  },
+  {
+    "text": "rpm",
+    "start": 42.26,
+    "end": 42.51,
+    "id": "w91"
+  },
+  {
+    "text": "naik",
+    "start": 42.51,
+    "end": 42.84,
+    "id": "w92"
+  },
+  {
+    "text": "tapi",
+    "start": 42.84,
+    "end": 42.91,
+    "id": "w93"
+  },
+  {
+    "text": "kereta",
+    "start": 43.29,
+    "end": 43.68,
+    "id": "w94"
+  },
+  {
+    "text": "tak",
+    "start": 43.68,
+    "end": 43.93,
+    "id": "w95"
+  },
+  {
+    "text": "gerak.",
+    "start": 43.93,
+    "end": 44.34,
+    "id": "w96"
+  },
+  {
+    "text": "Kalau",
+    "start": 44.34,
+    "end": 45.09,
+    "id": "w97"
+  },
+  {
+    "text": "di",
+    "start": 45.09,
+    "end": 45.13,
+    "id": "w98"
+  },
+  {
+    "text": "biar,",
+    "start": 45.13,
+    "end": 45.55,
+    "id": "w99"
+  },
+  {
+    "text": "clutch",
+    "start": 45.55,
+    "end": 45.97,
+    "id": "w100"
+  },
+  {
+    "text": "dan",
+    "start": 45.97,
+    "end": 46.11,
+    "id": "w101"
+  },
+  {
+    "text": "komponen",
+    "start": 46.21,
+    "end": 46.74,
+    "id": "w102"
+  },
+  {
+    "text": "dalam",
+    "start": 46.74,
+    "end": 47,
+    "id": "w103"
+  },
+  {
+    "text": "gearbox",
+    "start": 47.2,
+    "end": 47.58,
+    "id": "w104"
+  },
+  {
+    "text": "rosak.",
+    "start": 47.58,
+    "end": 48.01,
+    "id": "w105"
+  },
+  {
+    "text": "Kos",
+    "start": 48.01,
+    "end": 48.47,
+    "id": "w106"
+  },
+  {
+    "text": "overhaul,",
+    "start": 48.47,
+    "end": 49.18,
+    "id": "w107"
+  },
+  {
+    "text": "ribuan",
+    "start": 49.18,
+    "end": 49.49,
+    "id": "w108"
+  },
+  {
+    "text": "ringgit.",
+    "start": 49.67,
+    "end": 50.38,
+    "id": "w109"
+  },
+  {
+    "text": "Jadi",
+    "start": 50.38,
+    "end": 51.03,
+    "id": "w110"
+  },
+  {
+    "text": "kalau",
+    "start": 51.03,
+    "end": 51.15,
+    "id": "w111"
+  },
+  {
+    "text": "mileage",
+    "start": 51.15,
+    "end": 51.68,
+    "id": "w112"
+  },
+  {
+    "text": "dah",
+    "start": 51.68,
+    "end": 51.9,
+    "id": "w113"
+  },
+  {
+    "text": "dekat",
+    "start": 51.9,
+    "end": 52.27,
+    "id": "w114"
+  },
+  {
+    "text": "80,000",
+    "start": 52.27,
+    "end": 53.55,
+    "id": "w115"
+  },
+  {
+    "text": "km,",
+    "start": 53.55,
+    "end": 53.74,
+    "id": "w116"
+  },
+  {
+    "text": "minta",
+    "start": 53.96,
+    "end": 54.1,
+    "id": "w117"
+  },
+  {
+    "text": "mekanik",
+    "start": 54.1,
+    "end": 54.58,
+    "id": "w118"
+  },
+  {
+    "text": "pereksa",
+    "start": 54.58,
+    "end": 55.05,
+    "id": "w119"
+  },
+  {
+    "text": "oil",
+    "start": 55.23,
+    "end": 55.29,
+    "id": "w120"
+  },
+  {
+    "text": "cooler,",
+    "start": 55.29,
+    "end": 55.86,
+    "id": "w121"
+  },
+  {
+    "text": "air",
+    "start": 55.86,
+    "end": 55.95,
+    "id": "w122"
+  },
+  {
+    "text": "radiator",
+    "start": 56.13,
+    "end": 56.6,
+    "id": "w123"
+  },
+  {
+    "text": "dan",
+    "start": 56.72,
+    "end": 56.85,
+    "id": "w124"
+  },
+  {
+    "text": "minyak",
+    "start": 56.85,
+    "end": 57.28,
+    "id": "w125"
+  },
+  {
+    "text": "gearbox.",
+    "start": 57.33,
+    "end": 57.88,
+    "id": "w126"
+  },
+  {
+    "text": "Tukar",
+    "start": 58.14,
+    "end": 58.38,
+    "id": "w127"
+  },
+  {
+    "text": "oil",
+    "start": 58.38,
+    "end": 58.56,
+    "id": "w128"
+  },
+  {
+    "text": "cooler",
+    "start": 58.56,
+    "end": 58.93,
+    "id": "w129"
+  },
+  {
+    "text": "jauh",
+    "start": 58.93,
+    "end": 59.17,
+    "id": "w130"
+  },
+  {
+    "text": "lebih",
+    "start": 59.17,
+    "end": 59.47,
+    "id": "w131"
+  },
+  {
+    "text": "murah",
+    "start": 59.47,
+    "end": 59.77,
+    "id": "w132"
+  },
+  {
+    "text": "daripada",
+    "start": 59.77,
+    "end": 60.24,
+    "id": "w133"
+  },
+  {
+    "text": "overhaul",
+    "start": 60.26,
+    "end": 60.72,
+    "id": "w134"
+  },
+  {
+    "text": "gearbox.",
+    "start": 60.72,
+    "end": 61.42,
+    "id": "w135"
+  },
+  {
+    "text": "Share",
+    "start": 61.42,
+    "end": 61.79,
+    "id": "w136"
+  },
+  {
+    "text": "dengan",
+    "start": 61.79,
+    "end": 61.99,
+    "id": "w137"
+  },
+  {
+    "text": "kawan",
+    "start": 61.99,
+    "end": 62.25,
+    "id": "w138"
+  },
+  {
+    "text": "yang",
+    "start": 62.25,
+    "end": 62.46,
+    "id": "w139"
+  },
+  {
+    "text": "pakai",
+    "start": 62.46,
+    "end": 62.72,
+    "id": "w140"
+  },
+  {
+    "text": "Pro",
+    "start": 62.72,
+    "end": 62.82,
+    "id": "w141"
+  },
+  {
+    "text": "2,",
+    "start": 62.99,
+    "end": 63.16,
+    "id": "w142"
+  },
+  {
+    "text": "follow",
+    "start": 63.25,
+    "end": 63.53,
+    "id": "w143"
+  },
+  {
+    "text": "untuk",
+    "start": 63.53,
+    "end": 63.7,
+    "id": "w144"
+  },
+  {
+    "text": "tips",
+    "start": 63.89,
+    "end": 64.09,
+    "id": "w145"
+  },
+  {
+    "text": "kereta",
+    "start": 64.09,
+    "end": 64.36,
+    "id": "w146"
+  },
+  {
+    "text": "lagi.",
+    "start": 64.47,
+    "end": 64.72,
+    "id": "w147"
+  }
+]
