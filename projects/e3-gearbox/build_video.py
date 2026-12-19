@@ -85,8 +85,8 @@ SCENES = [
     ("s01", "s01.png", "neon", WARN, ["MASUK GEAR", "[r]TERSENTAP?[/r]"], "shake:1.13,3.43"),
     ("s02", "s02.png", "neon", "", ["RPM TINGGI,", "[r]KERETA[/r]", "[r]TAK GERAK![/r]"], "shake:1.1,1.6"),
     ("s03", "s03.png", "neon", "", ["TUKAR MINYAK", "[r]TAK SETTLE![/r]"], ""),
-    ("s04", "s04.png", "blue", WARN, ["OIL SEAL", "[r]KERAS &[/r]", "[r]MENGECUT![/r]"], "push"),
-    ("s05", "s05.png", "blue", "", ["TEKANAN", "MINYAK", "[r]BOCOR![/r]"], "shake:2.25,3.4"),
+    ("s04", "s04.png", "blue", WARN, ["OIL SEAL", "[r]KERAS &[/r]", "[r]MENGECUT![/r]"], "fx4"),
+    ("s05", "s05.png", "blue", "", ["TEKANAN", "MINYAK", "[r]BOCOR![/r]"], "fx5"),
     ("s06", None, "gold", "", ["[g]E3[/g] GEARBOX", "TREATMENT"], "reveal"),
     ("s07", "s07.png", "gold", CHECK, ["OIL SEAL", "[gr]KEMBALI[/gr]", "[gr]KEDAP[/gr]"], ""),
     ("s08", "s08.png", "gold", "", ["GEAR LEMBUT", "[g]TANPA BUKA[/g]", "[g]SKRU[/g]"], ""),
@@ -152,10 +152,172 @@ def bg_block(sid, img, push=False):
     return html, (s0, s1)
 
 
+
+# ---------------------------------------------------------------- FX scenes (layered 2.5D)
+FX_SCENES = {"fx4", "fx5"}
+DISSOLVE_IN = {"s05"}  # scenes that dissolve in over the previous one
+DISSOLVE = 0.4
+
+
+def chars_markup(line):
+    """Wrap every visible character in <span class="ch">, keeping accent spans."""
+    out, i = [], 0
+    while i < len(line):
+        if line[i] == "[":
+            j = line.index("]", i)
+            tag = line[i + 1:j]
+            if tag.startswith("/"):
+                out.append("</span>")
+            else:
+                out.append(f'<span class="{ {"r": "acc-r", "g": "acc-g", "gr": "acc-gr"}[tag] }">')
+            i = j + 1
+            continue
+        c = line[i]
+        out.append(" " if c == " " else f'<span class="ch">{c}</span>')
+        i += 1
+    return "".join(out)
+
+
+def headline_fx_html(sid, icon, lines, dur):
+    longest = max(plain_len(l) + (2 if (icon and i == 0) else 0) for i, l in enumerate(lines))
+    size = min(84, int(650 / (longest * 0.76)))
+    main = "".join(f'<div class="hl-line">{icon if (icon and i == 0) else ""}{chars_markup(l)}</div>' for i, l in enumerate(lines))
+    echo = "".join(f'<div class="hl-line">{markup(l)}</div>' for l in lines)
+    return (
+        f'<div id="{sid}-hl" class="hl clip" data-start="0.2" data-duration="{dur - 0.2:.3f}" data-track-index="1">'
+        f'<div class="hl-stack" data-layout-allow-overflow data-layout-allow-overlap style="font-size:{size}px">'
+        f'<div id="{sid}-hler" class="hl-echo echo-r" data-layout-ignore>{echo}</div>'
+        f'<div id="{sid}-hlec" class="hl-echo echo-c" data-layout-ignore>{echo}</div>'
+        f'<div id="{sid}-hli" class="hl-inner" data-layout-allow-overflow>{main}</div></div></div>'
+    )
+
+
+def headline_fx_js(sid, lines, dur):
+    n = sum(plain_len(l) for l in lines)
+    st = 0.022
+    t_echo = 0.2 + n * st * 0.6
+    mid = round(dur * 0.58, 3)
+    js = [
+        f'tl.fromTo("#{sid}-hli .ch", {{opacity: 0, y: 16, filter: "blur(9px)"}}, {{opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, stagger: {st}, ease: "power2.out"}}, 0.2);',
+    ]
+    for eid, sgn in (("hler", -1), ("hlec", 1)):
+        js.append(f'tl.set("#{sid}-{eid}", {{opacity: 0, x: 0}}, 0);')
+        for t0 in (t_echo, mid):
+            js.append(
+                f'tl.to("#{sid}-{eid}", {{keyframes: [{{opacity: 0.85, x: {9 * sgn}, duration: 0.05}}, {{opacity: 0.35, x: {-5 * sgn}, duration: 0.05}}, {{opacity: 0.7, x: {6 * sgn}, duration: 0.05}}, {{opacity: 0, x: 0, duration: 0.1}}]}}, {t0:.3f});'
+            )
+    js.append(f'tl.fromTo("#{sid}-hli", {{x: 0}}, {{keyframes: [{{x: -8, duration: 0.03}}, {{x: 7, duration: 0.03}}, {{x: 0, duration: 0.03}}]}}, {mid:.3f});')
+    js.append(f'tl.to("#{sid}-hli", {{opacity: 0, x: 14, filter: "blur(6px)", duration: 0.15, ease: "power2.in"}}, {dur - 0.18:.3f});')
+    return js
+
+
+def layer_block(sid, img):
+    cut = img.replace(".png", "-cut.png")
+    plate = img.replace(".png", "-plate.jpg")
+    m = f"-webkit-mask-image:url(assets/img/{cut});mask-image:url(assets/img/{cut});"
+    return (
+        f'<div id="{sid}-plw" class="bgw"><img id="{sid}-plate" class="bg" src="assets/img/{plate}" alt="" /></div>'
+        f'<div id="{sid}-fgw" class="bgw">'
+        f'<img id="{sid}-fg" class="bg" src="assets/img/{cut}" alt="" />'
+        f'<div id="{sid}-glow" class="fx-mask fx-glow" style="{m}"></div>'
+        f'<div id="{sid}-sweep" class="fx-mask fx-sweep" style="{m}"></div>'
+        f'</div>'
+        f'<div class="shade-top"></div><div class="shade-bot"></div>'
+    )
+
+
+def shake_js(sid, t, amp=16):
+    return (f'tl.to("#{sid}-shk", {{keyframes: [{{x: {-amp}, y: 6, duration: 0.04}}, {{x: {amp - 2}, y: -8, duration: 0.04}}, '
+            f'{{x: -10, y: 4, duration: 0.04}}, {{x: 6, y: -2, duration: 0.04}}, {{x: 0, y: 0, duration: 0.05}}]}}, {t:.3f});')
+
+
+def fx_scene(sid, img, extra, dur, abs_start, words):
+    parts, js = [layer_block(sid, img)], []
+    rnd = random.Random(sid)
+    T = lambda txt: words_time(words, txt, after=abs_start) - abs_start
+    # depth: blurred plate drifts one way, sharp subject the other
+    js.append(f'tl.fromTo("#{sid}-plw", {{scale: 1.34, x: 0, y: -90}}, {{scale: 1.42, x: 30, y: -100, duration: {dur:.3f}, ease: "none"}}, 0);')
+    x0 = -34 if extra == "fx5" else 0
+    js.append(f'tl.fromTo("#{sid}-fgw", {{scale: 1.28, x: {x0}, y: -90, rotation: 0}}, {{scale: 1.16, duration: 0.45, ease: "power3.out"}}, 0);')
+    if extra == "fx4":
+        js.append(f'tl.to("#{sid}-fgw", {{scale: 1.30, x: -22, y: -115, rotation: 2.4, duration: {dur - 0.45:.3f}, ease: "none"}}, 0.45);')
+    else:
+        js.append(f'tl.to("#{sid}-fgw", {{x: 34, duration: {dur:.3f}, ease: "none"}}, 0);')
+        js.append(f'tl.to("#{sid}-fgw", {{scale: 1.24, y: -110, duration: {dur - 0.45:.3f}, ease: "none"}}, 0.45);')
+    # heat glow pulsing on the subject only (masked by the cut-out)
+    js.append(f'tl.fromTo("#{sid}-glow", {{opacity: 0.1}}, {{opacity: 0.6, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: {int(dur / 0.42) - 1}}}, 0);')
+    # light sweep across the subject, twice
+    js.append(f'tl.set("#{sid}-sweep", {{backgroundPosition: "130% 0"}}, 0);')
+    for t0 in (0.35, dur * 0.55):
+        js.append(f'tl.set("#{sid}-sweep", {{backgroundPosition: "130% 0"}}, {t0:.3f});')
+        js.append(f'tl.to("#{sid}-sweep", {{backgroundPosition: "-30% 0", duration: 0.9, ease: "power2.inOut"}}, {t0:.3f});')
+
+    if extra == "fx4":  # embers rising from the cracks
+        for k in range(34):
+            x, y = rnd.uniform(70, 620), rnd.uniform(560, 1320)
+            t0 = rnd.uniform(0, dur - 1.0)
+            life = rnd.uniform(1.0, 2.0)
+            dx, dy = rnd.uniform(-90, 90), -rnd.uniform(180, 480)
+            sz, op = rnd.uniform(4, 10), rnd.uniform(0.6, 1)
+            parts.append(f'<div id="{sid}-em{k}" class="ember" style="left:{x:.0f}px;top:{y:.0f}px;width:{sz:.1f}px;height:{sz:.1f}px"></div>')
+            js.append(f'tl.fromTo("#{sid}-em{k}", {{x: 0, y: 0, scale: 1}}, {{x: {dx:.0f}, y: {dy:.0f}, scale: 0.35, duration: {life:.2f}, ease: "power1.out"}}, {t0:.2f});')
+            js.append(f'tl.fromTo("#{sid}-em{k}", {{opacity: 0}}, {{keyframes: [{{opacity: {op:.2f}, duration: {life * .2:.2f}}}, {{opacity: {op * .8:.2f}, duration: {life * .5:.2f}}}, {{opacity: 0, duration: {life * .3:.2f}}}]}}, {t0:.2f});')
+        for t in (T("keras"), T("mengecut.")):
+            js.append(shake_js(sid, t))
+
+    if extra == "fx5":  # sparks from the clutch, oil leaking and splashing
+        tb, tm = T("bocor,"), T("mencengkam")
+        ex, ey = 340, 900     # spark emitter (scene px)
+        lx, ly = 300, 1110    # leak point (scene px)
+        k = 0
+        for tb0 in (0.25, tb, tb + 0.5, tm, tm + 0.6):
+            for _ in range(16):
+                ang = rnd.uniform(-175, 15)
+                import math
+                dist = rnd.uniform(140, 420)
+                dx, dy = math.cos(math.radians(ang)) * dist, math.sin(math.radians(ang)) * dist
+                life = rnd.uniform(0.35, 0.7)
+                t0 = tb0 + rnd.uniform(0, 0.12)
+                parts.append(f'<div class="skw" style="left:{ex}px;top:{ey}px;transform:rotate({ang:.0f}deg)"><div id="{sid}-sk{k}" class="sparkline"></div></div>')
+                js.append(f'tl.fromTo("#{sid}-sk{k}", {{x: 0, opacity: 1}}, {{x: {dist:.0f}, opacity: 0, duration: {life:.2f}, ease: "power2.out"}}, {t0:.2f});')
+                k += 1
+        # slow drips
+        for d in range(7):
+            t0 = 0.3 + d * (dur - 1.2) / 7 + rnd.uniform(0, 0.2)
+            sz = rnd.uniform(12, 20)
+            fall = rnd.uniform(260, 420)
+            parts.append(f'<div id="{sid}-dr{d}" class="oil" style="left:{lx + rnd.uniform(-30, 30):.0f}px;top:{ly}px;width:{sz:.0f}px;height:{sz * 1.25:.0f}px"></div>')
+            js.append(f'tl.fromTo("#{sid}-dr{d}", {{y: 0, scaleY: 0.6, opacity: 0}}, {{y: {fall:.0f}, scaleY: 1.4, opacity: 1, duration: 0.8, ease: "power2.in"}}, {t0:.2f});')
+            js.append(f'tl.to("#{sid}-dr{d}", {{opacity: 0, duration: 0.12}}, {t0 + 0.8:.2f});')
+        # splash on "bocor"
+        for q in range(22):
+            ang = rnd.uniform(-160, -20)
+            import math
+            sp = rnd.uniform(120, 360)
+            dx = math.cos(math.radians(ang)) * sp
+            up = abs(math.sin(math.radians(ang))) * rnd.uniform(80, 220)
+            fall = rnd.uniform(220, 520)
+            d1, d2 = round(rnd.uniform(0.18, 0.3), 2), round(rnd.uniform(0.45, 0.7), 2)
+            sz = rnd.uniform(9, 22)
+            t0 = round(tb + rnd.uniform(0, 0.08), 2)
+            parts.append(f'<div id="{sid}-os{q}" class="oil" style="left:{lx}px;top:{ly - 20}px;width:{sz:.0f}px;height:{sz:.0f}px;opacity:0"></div>')
+            js.append(f'tl.fromTo("#{sid}-os{q}", {{x: 0}}, {{x: {dx:.0f}, duration: {d1 + d2:.2f}, ease: "none"}}, {t0:.2f});')
+            js.append(f'tl.fromTo("#{sid}-os{q}", {{y: 0, opacity: 1}}, {{y: {-up:.0f}, opacity: 1, duration: {d1:.2f}, ease: "power1.out"}}, {t0:.2f});')
+            js.append(f'tl.to("#{sid}-os{q}", {{y: {fall:.0f}, duration: {d2:.2f}, ease: "power2.in"}}, {t0 + d1:.2f});')
+            js.append(f'tl.to("#{sid}-os{q}", {{opacity: 0, duration: 0.15}}, {t0 + d1 + d2 - 0.15:.2f});')
+        for t in (tb, tm):
+            js.append(shake_js(sid, t, 18))
+    return parts, js
+
+
 def scene_file(sid, img, theme, icon, lines, extra, dur, abs_start, words):
     parts, js = [], []
     push = extra == "push"
-    if img:
+    if extra in FX_SCENES:
+        p2, j2 = fx_scene(sid, img, extra, dur, abs_start, words)
+        parts += p2
+        js += j2
+    elif img:
         h, (s0, s1) = bg_block(sid, img, push)
         parts.append(h)
         js.append(f'tl.fromTo("#{sid}-bgw", {{scale: {s0 + 0.12}, y: -90}}, {{scale: {s0}, y: -90, duration: 0.45, ease: "power3.out"}}, 0);')
@@ -213,10 +375,17 @@ def scene_file(sid, img, theme, icon, lines, extra, dur, abs_start, words):
         for sel, rise, op in spj:
             js.append(f'tl.fromTo("{sel}", {{y: 0, opacity: 0}}, {{y: -{rise:.0f}, opacity: {op:.2f}, duration: {dur:.3f}, ease: "none"}}, 0);')
 
-    hl = headline_html(sid, icon, lines, dur)
-    if lines:
-        js.append(headline_js(sid, dur))
-    js.append(f'tl.fromTo("#{sid}-flash", {{opacity: 0.55}}, {{opacity: 0, duration: 0.22, ease: "power2.out"}}, 0);')
+    if extra in FX_SCENES and lines:
+        hl = headline_fx_html(sid, icon, lines, dur)
+        js += headline_fx_js(sid, lines, dur)
+    else:
+        hl = headline_html(sid, icon, lines, dur)
+        if lines:
+            js.append(headline_js(sid, dur))
+    if sid in DISSOLVE_IN:
+        js.append(f'tl.fromTo("#{sid}-shk", {{opacity: 0, scale: 1.06, filter: "blur(8px)"}}, {{opacity: 1, scale: 1, filter: "blur(0px)", duration: {DISSOLVE}, ease: "power1.out"}}, 0);')
+    else:
+        js.append(f'tl.fromTo("#{sid}-flash", {{opacity: 0.55}}, {{opacity: 0, duration: 0.22, ease: "power2.out"}}, 0);')
 
     body = "".join(parts)
     return f"""<template>
@@ -255,8 +424,10 @@ def captions_file(groups, dur):
         spans = " ".join(f'<span id="cap-{w["id"]}" class="cw">{w["text"].upper()}</span>' for w in g)
         items.append(
             f'<div id="cap-g{gi}" class="cap clip" data-start="{start:.3f}" data-duration="{end - start:.3f}" data-track-index="2">'
+            f'<div id="cap-g{gi}e" class="cap-ghost" data-layout-ignore>{" ".join(w["text"].upper() for w in g)}</div>'
             f'<div id="cap-g{gi}i" class="cap-inner">{spans}</div></div>'
         )
+        js.append(f'tl.fromTo("#cap-g{gi}e", {{opacity: 0.6, y: 0, filter: "blur(0px)"}}, {{opacity: 0, y: 36, filter: "blur(7px)", duration: {min(0.42, end - start - 0.03):.3f}, ease: "power2.out"}}, {start:.3f});')
         js.append(f'tl.fromTo("#cap-g{gi}i", {{opacity: 0, scale: 0.82}}, {{opacity: 1, scale: 1, duration: 0.1, ease: "power2.out"}}, {start:.3f});')
         for w in g:
             js.append(f'tl.fromTo("#cap-{w["id"]}", {{color: "#ffffff", scale: 1}}, {{color: "#ffd23f", scale: 1.06, duration: 0.06}}, {w["start"]:.3f});')
@@ -307,6 +478,20 @@ SHARED_CSS = """
       .cap-inner { display: inline-block; max-width: 740px; transform-origin: 50% 50%; }
       .cw { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; color: #fff; margin: 0 0.2em;
         text-shadow: 0 4px 0 #000, 0 0 12px #000, 0 0 26px #00c8ff66; }
+      .cap-ghost { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; color: #8fe3ff; word-spacing: 0.25em; }
+      .hl-stack { position: relative; display: inline-block; }
+      .hl-echo { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; }
+      .hl-echo .hl-line, .hl-echo span { text-shadow: none; }
+      .echo-r .hl-line, .echo-r span { color: #ff2a3a; }
+      .echo-c .hl-line, .echo-c span { color: #20e8ff; }
+      .ch { display: inline-block; }
+      .fx-mask { position: absolute; inset: 0; -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: center; mask-position: center; pointer-events: none; }
+      .fx-glow { background: radial-gradient(ellipse 45% 35% at 32% 47%, #ff6a00ee 0%, #ff3c0088 40%, #0000 75%); mix-blend-mode: screen; opacity: 0; }
+      .fx-sweep { background: linear-gradient(100deg, #0000 42%, #ffffffaa 50%, #0000 58%); background-size: 300% 100%; background-position: 130% 0; mix-blend-mode: screen; }
+      .ember { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fff6c4 0%, #ffb02e 45%, #ff5a00 100%); box-shadow: 0 0 12px 4px #ff6a0099; opacity: 0; }
+      .skw { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+      .sparkline { position: absolute; left: 0; top: -2px; width: 26px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #fff, #ffd060 40%, #ff6a0000); box-shadow: 0 0 8px #ffb000; opacity: 0; }
+      .oil { position: absolute; border-radius: 50% 50% 50% 50% / 60% 60% 42% 42%; background: radial-gradient(circle at 35% 30%, #fff4c0 0%, #ffb21a 22%, #c96a00 65%, #5a2a00 100%); box-shadow: 0 0 10px #ff9a0066; opacity: 0; }
       .chk { position: absolute; width: 130px; height: 130px; }
       .chk .ico { width: 130px; height: 130px; margin: 0; }
       .badge { position: absolute; left: 560px; top: 320px; width: 220px; height: 220px; border-radius: 50%;
@@ -335,13 +520,15 @@ def main():
 
     COMP.mkdir(exist_ok=True)
     hosts = []
-    for (sid, img, theme, icon, lines, extra), s, e in zip(SCENES, starts, ends):
+    for n, ((sid, img, theme, icon, lines, extra), s, e) in enumerate(zip(SCENES, starts, ends)):
         dur = round(e - s, 3)
+        nxt_sid = SCENES[n + 1][0] if n + 1 < len(SCENES) else None
+        host_dur = dur + (DISSOLVE if nxt_sid in DISSOLVE_IN else 0)
         (COMP / f"{sid}.html").write_text(scene_file(sid, img, theme, icon, lines, extra, dur, s, words))
         hosts.append(
             f'<div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" '
-            f'data-start="{s:.3f}" data-duration="{dur:.3f}" data-track-index="1" data-track-kind="graphics" '
-            f'data-width="{W}" data-height="{H}" style="z-index:2"></div>'
+            f'data-start="{s:.3f}" data-duration="{host_dur:.3f}" data-track-index="{1 + n % 2 if nxt_sid in DISSOLVE_IN or sid in DISSOLVE_IN else 1}" data-track-kind="graphics" '
+            f'data-width="{W}" data-height="{H}" style="z-index:{2 + n}"></div>'
         )
 
     cap_stop = starts[11]  # no captions over the price card (scene 12 shows the same words)
@@ -391,7 +578,7 @@ def main():
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
       <div id="bgfill"></div>
       {(chr(10) + "      ").join(hosts)}
-      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{cap_stop:.3f}" data-track-index="2" data-track-kind="captions" data-width="{W}" data-height="{H}" style="z-index:5"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{cap_stop:.3f}" data-track-index="2" data-track-kind="captions" data-width="{W}" data-height="{H}" style="z-index:50"></div>
       {(chr(10) + "      ").join(audio)}
     </div>
     <script>
