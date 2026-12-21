@@ -3,3 +3,4 @@
 
 # HyperFrames working files (snapshots, check reports)
 .hyperframes/
+__pycache__/
