@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s07-shk { position: absolute; inset: 0; }
+    #s07-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(40,230,130,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <div id="s07-shk"><div id="s07-bgw" class="bgw"><video id="s07-vid" class="clip bg" src="assets/clips/s07.mp4" data-start="0" data-duration="3.602" muted playsinline></video></div><div class="shade-top"></div><div class="shade-bot"></div><div id="s07-sp0" class="spark" style="left:364px;top:441px;width:6.3px;height:6.3px"></div><div id="s07-sp1" class="spark" style="left:406px;top:293px;width:5.5px;height:5.5px"></div><div id="s07-sp2" class="spark" style="left:110px;top:345px;width:5.1px;height:5.1px"></div><div id="s07-sp3" class="spark" style="left:263px;top:1204px;width:7.7px;height:7.7px"></div><div id="s07-sp4" class="spark" style="left:1016px;top:275px;width:7.3px;height:7.3px"></div><div id="s07-sp5" class="spark" style="left:158px;top:694px;width:7.1px;height:7.1px"></div><div id="s07-sp6" class="spark" style="left:679px;top:796px;width:5.7px;height:5.7px"></div><div id="s07-sp7" class="spark" style="left:246px;top:1289px;width:5.1px;height:5.1px"></div><div id="s07-sp8" class="spark" style="left:493px;top:680px;width:7.0px;height:7.0px"></div><div id="s07-sp9" class="spark" style="left:614px;top:1040px;width:7.4px;height:7.4px"></div><div id="s07-sp10" class="spark" style="left:1020px;top:389px;width:5.1px;height:5.1px"></div><div id="s07-sp11" class="spark" style="left:529px;top:263px;width:6.3px;height:6.3px"></div><div id="s07-sp12" class="spark" style="left:915px;top:702px;width:6.5px;height:6.5px"></div><div id="s07-sp13" class="spark" style="left:496px;top:1544px;width:7.7px;height:7.7px"></div><div id="s07-sp14" class="spark" style="left:101px;top:1322px;width:6.2px;height:6.2px"></div><div id="s07-sp15" class="spark" style="left:325px;top:817px;width:6.3px;height:6.3px"></div><div id="s07-sp16" class="spark" style="left:208px;top:387px;width:3.3px;height:3.3px"></div><div id="s07-sp17" class="spark" style="left:288px;top:826px;width:7.4px;height:7.4px"></div><div id="s07-sp18" class="spark" style="left:589px;top:1613px;width:7.1px;height:7.1px"></div><div id="s07-sp19" class="spark" style="left:455px;top:774px;width:7.4px;height:7.4px"></div><div id="s07-sp20" class="spark" style="left:216px;top:571px;width:4.2px;height:4.2px"></div><div id="s07-sp21" class="spark" style="left:303px;top:207px;width:5.1px;height:5.1px"></div><div id="s07-sp22" class="spark" style="left:993px;top:1305px;width:5.6px;height:5.6px"></div><div id="s07-sp23" class="spark" style="left:94px;top:1639px;width:6.9px;height:6.9px"></div><div id="s07-sp24" class="spark" style="left:432px;top:838px;width:3.5px;height:3.5px"></div><div id="s07-sp25" class="spark" style="left:107px;top:534px;width:3.8px;height:3.8px"></div><div class="prodw" style="top:490px;height:560px;left:120px;width:660px"><img id="s07-prod" class="prod" src="assets/img/produk-botol.png" alt="" /></div><div id="s07-flare" class="flare"></div></div>
+    <div id="s07-hl" class="hl clip" data-start="0.2" data-duration="3.402" data-track-index="1"><div id="s07-hli" class="hl-inner" data-layout-allow-overflow style="font-size:65px"><div class="hl-line"><span class="acc-gr">NANOREV</span></div><div class="hl-line">FUEL INJECTOR</div></div></div>
+    <div id="s07-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s07-bgw", {scale: 1.12}, {scale: 1.02, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s07-bgw", {scale: 1.08, duration: 3.152, ease: "none"}, 0.45);
+    tl.fromTo("#s07-sp0", {y: 0, opacity: 0}, {y: -160, opacity: 0.60, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp1", {y: 0, opacity: 0}, {y: -150, opacity: 0.53, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp2", {y: 0, opacity: 0}, {y: -372, opacity: 0.33, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp3", {y: 0, opacity: 0}, {y: -302, opacity: 0.51, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp4", {y: 0, opacity: 0}, {y: -221, opacity: 0.34, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp5", {y: 0, opacity: 0}, {y: -191, opacity: 0.63, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp6", {y: 0, opacity: 0}, {y: -158, opacity: 0.29, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp7", {y: 0, opacity: 0}, {y: -228, opacity: 0.63, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp8", {y: 0, opacity: 0}, {y: -336, opacity: 0.41, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp9", {y: 0, opacity: 0}, {y: -344, opacity: 0.44, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp10", {y: 0, opacity: 0}, {y: -352, opacity: 0.35, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp11", {y: 0, opacity: 0}, {y: -354, opacity: 0.62, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp12", {y: 0, opacity: 0}, {y: -306, opacity: 0.63, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp13", {y: 0, opacity: 0}, {y: -273, opacity: 0.68, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp14", {y: 0, opacity: 0}, {y: -418, opacity: 0.78, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp15", {y: 0, opacity: 0}, {y: -146, opacity: 0.55, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp16", {y: 0, opacity: 0}, {y: -355, opacity: 0.33, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp17", {y: 0, opacity: 0}, {y: -163, opacity: 0.54, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp18", {y: 0, opacity: 0}, {y: -382, opacity: 0.43, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp19", {y: 0, opacity: 0}, {y: -408, opacity: 0.35, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp20", {y: 0, opacity: 0}, {y: -276, opacity: 0.63, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp21", {y: 0, opacity: 0}, {y: -243, opacity: 0.62, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp22", {y: 0, opacity: 0}, {y: -313, opacity: 0.69, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp23", {y: 0, opacity: 0}, {y: -385, opacity: 0.77, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp24", {y: 0, opacity: 0}, {y: -318, opacity: 0.29, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-sp25", {y: 0, opacity: 0}, {y: -235, opacity: 0.28, duration: 3.602, ease: "none"}, 0);
+    tl.fromTo("#s07-prod", {scale: 0.5, opacity: 0, filter: "brightness(2.4)"}, {scale: 1, opacity: 1, filter: "brightness(1)", duration: 0.5, ease: "back.out(1.6)"}, 1.322);
+    tl.to("#s07-prod", {scale: 1.06, duration: 1.730, ease: "none"}, 1.822);
+    tl.fromTo("#s07-flare", {opacity: 0.95, scale: 0.4}, {opacity: 0, scale: 2.4, duration: 0.6, ease: "power2.out"}, 1.322);
+    
+    tl.fromTo("#s07-hli", {opacity: 0, scale: 1.3, filter: "blur(12px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0.2);
+    tl.fromTo("#s07-hli", {x: 0}, {keyframes: [{x: -10, duration: 0.03}, {x: 8, duration: 0.03}, {x: -4, duration: 0.03}, {x: 0, duration: 0.03}]}, 0.42);
+    tl.to("#s07-hli", {opacity: 0, y: -12, duration: 0.14, ease: "power2.in"}, 3.432);
+    tl.fromTo("#s07-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s07"] = tl;
+  </script>
+</template>

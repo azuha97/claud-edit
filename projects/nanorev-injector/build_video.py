@@ -368,6 +368,12 @@ def scene_file(sid, img, theme, icon, lines, extra, dur, abs_start, words, slot=
 
     T = lambda txt: words_time(words, txt, after=abs_start) - abs_start
 
+    def T2(txt, alt):
+        try:
+            return T(txt)
+        except KeyError:
+            return alt
+
     def pop_in(el, t, d=0.28, ease="back.out(2)", frm="opacity: 0, y: 30, scale: 0.8", to="opacity: 1, y: 0, scale: 1"):
         js.append(f'tl.fromTo("#{el}", {{{frm}}}, {{{to}, duration: {d}, ease: "{ease}"}}, {max(0.05, t):.3f});')
 
@@ -419,7 +425,7 @@ def scene_file(sid, img, theme, icon, lines, extra, dur, abs_start, words, slot=
         pop_in(f"{sid}-badge", T("promo") - 0.05, 0.35, "back.out(2.2)", "scale: 0, rotation: -40, opacity: 0", "scale: 1, rotation: -12, opacity: 1")
         pop_in(f"{sid}-p3", T("gila-gila!") - 0.1, 0.3, "power4.out", "opacity: 0, scale: 2.2", "opacity: 1, scale: 1")
         js.append(shake_js(sid, T("gila-gila!") + 0.18, 12))
-        pop_in(f"{sid}-fs", T("murah") - 0.1)
+        pop_in(f"{sid}-fs", T2("murah", T("promo") + 0.35) - 0.1)
 
     if extra == "bundle":
         for k, (left, top, h) in enumerate(((150, 380, 440), (290, 360, 460), (430, 380, 440))):
@@ -612,7 +618,7 @@ def main():
             f'data-width="{W}" data-height="{H}" style="z-index:{2 + n}"></div>'
         )
 
-    cap_stop = starts[11]  # price and bundle cards carry their own text
+    cap_stop = starts[[sc[0] for sc in SCENES].index("s12")]  # price and bundle cards carry their own text
     groups = group_words(words, cap_stop)
     (COMP / "captions.html").write_text(captions_file(groups, cap_stop))
     (V / "assets/captions-words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1))
@@ -623,16 +629,25 @@ def main():
     for k, s in enumerate(starts[1:], start=1):
         f = takes[k % 3]
         sfx.append((f, round(s - 0.032, 3), 0.55 if f != "glitch-2" else 0.5, 0.4, 4))
-    W_ = lambda txt, sc: words_time(words, txt, after=starts[sc])
-    sfx.append(("riser", round(starts[6] + 0.5 - 3.472, 3), 3.75, 0.4, 5))
-    pops = [W_("Pick", 2), W_("bergegar", 2), W_("masa", 2),
-            W_("Jerman,", 7) - 0.1, W_("kali", 7) - 0.1, W_("90%", 7) - 0.1, starts[8] + 0.05,
-            W_("seribu", 11) - 0.1, W_("promo", 11), W_("murah", 11) - 0.1,
-            W_("percuma", 12) - 0.1, W_("Tekan", 12)]
+    SC = {sc[0]: st for sc, st in zip(SCENES, starts)}
+
+    def W_(txt, sid, off=0.0):
+        try:
+            return words_time(words, txt, after=SC[sid]) + off
+        except KeyError:
+            return None
+
+    sfx.append(("riser", round(SC["s07"] + 0.5 - 3.472, 3), 3.75, 0.4, 5))
+    pops = [W_("Pick", "s03"), W_("bergegar", "s03"), W_("masa", "s03"),
+            W_("Jerman,", "s08", -0.1), W_("kali", "s08", -0.1), W_("90%", "s08", -0.1), SC.get("s09", -1) + 0.05 if "s09" in SC else None,
+            W_("seribu", "s12", -0.1), W_("promo", "s12"), W_("murah", "s12", -0.1),
+            W_("percuma", "s13", -0.1), W_("Tekan", "s13")]
     for t in pops:
-        sfx.append(("pop", round(t - 0.077, 3), 0.4, 0.45, 6))
-    for t in (W_("STOP!", 0) - 0.1, W_("NanoRev", 6) - 0.15, W_("gila-gila!", 11) + 0.1, W_("Beli", 12)):
-        sfx.append(("impact-bass-1", round(max(0, t - 0.012), 3), 2.0, 0.5, 7))
+        if t is not None:
+            sfx.append(("pop", round(t - 0.077, 3), 0.4, 0.45, 6))
+    for k, t in enumerate((W_("STOP!", "s01", -0.1), W_("NanoRev", "s07", -0.15), W_("gila-gila!", "s12", 0.1), W_("Beli", "s13"))):
+        if t is not None:
+            sfx.append(("impact-bass-1", round(max(0, t - 0.012), 3), 2.0, 0.5, 7 + k % 2))
     sfx.sort(key=lambda x: x[1])
     audio = [
         f'<audio id="vo" class="clip" src="assets/audio/vo.mp3" data-start="0" data-duration="{vo_end + 0.07:.3f}" data-track-index="3" data-volume="1"></audio>'
