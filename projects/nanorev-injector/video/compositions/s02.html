@@ -5,14 +5,14 @@
     #s02-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(160,60,255,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
   </style>
   <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
-    <div id="s02-shk"><div id="s02-bgw" class="bgw"><img id="s02-bg" class="bg" src="assets/img/s02.png" alt="" /></div><div class="shade-top"></div><div class="shade-bot"></div></div>
+    <div id="s02-shk"><div id="s02-bgw" class="bgw"><video id="s02-vid" class="clip bg" src="assets/clips/s02.mp4" data-start="0" data-duration="4.280" muted playsinline></video></div><div class="shade-top"></div><div class="shade-bot"></div></div>
     <div id="s02-hl" class="hl clip" data-start="0.2" data-duration="4.080" data-track-index="1"><div class="hl-stack" data-layout-allow-overflow data-layout-allow-overlap style="font-size:84px"><div id="s02-hler" class="hl-echo echo-r" data-layout-ignore><div class="hl-line">INJECTOR</div><div class="hl-line"><span class="acc-r">TERSUMBAT!</span></div></div><div id="s02-hlec" class="hl-echo echo-c" data-layout-ignore><div class="hl-line">INJECTOR</div><div class="hl-line"><span class="acc-r">TERSUMBAT!</span></div></div><div id="s02-hli" class="hl-inner" data-layout-allow-overflow><div class="hl-line"><svg class="ico" viewBox="0 0 64 64"><path d="M32 4 62 58H2Z" fill="#ffcc00" stroke="#000" stroke-width="3" stroke-linejoin="round"/><rect x="29" y="22" width="6" height="20" rx="2" fill="#000"/><circle cx="32" cy="49" r="3.6" fill="#000"/></svg><span class="ch">I</span><span class="ch">N</span><span class="ch">J</span><span class="ch">E</span><span class="ch">C</span><span class="ch">T</span><span class="ch">O</span><span class="ch">R</span></div><div class="hl-line"><span class="acc-r"><span class="ch">T</span><span class="ch">E</span><span class="ch">R</span><span class="ch">S</span><span class="ch">U</span><span class="ch">M</span><span class="ch">B</span><span class="ch">A</span><span class="ch">T</span><span class="ch">!</span></span></div></div></div></div>
     <div id="s02-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#s02-bgw", {scale: 1.2599999999999998, y: -90}, {scale: 1.14, y: -90, duration: 0.45, ease: "power3.out"}, 0);
-    tl.to("#s02-bgw", {scale: 1.22, y: -110, duration: 3.830, ease: "none"}, 0.45);
+        tl.fromTo("#s02-bgw", {scale: 1.12}, {scale: 1.02, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s02-bgw", {scale: 1.08, duration: 3.830, ease: "none"}, 0.45);
     tl.to("#s02-shk", {keyframes: [{x: -18, y: 6, duration: 0.04}, {x: 16, y: -8, duration: 0.04}, {x: -10, y: 4, duration: 0.04}, {x: 6, y: -2, duration: 0.04}, {x: 0, y: 0, duration: 0.05}]}, 3.390);
     tl.fromTo("#s02-hli .ch", {opacity: 0, y: 16, filter: "blur(9px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, stagger: 0.022, ease: "power2.out"}, 0.2);
     tl.set("#s02-hler", {opacity: 0, x: 0}, 0);
