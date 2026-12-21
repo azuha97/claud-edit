@@ -22,7 +22,7 @@ Gaya visual: HUD hologram teal gelap, kereta X-ray, potongan setiap ~2.5 s, kata
 
 ## 2. Strategi versi kita (≈50 s)
 
-- **Hook 0–3 s:** pattern interrupt ("STOP!") + duit + visual kontras (jarum minyak jatuh ke E dan semburan injector kotor vs bersih).
+- **Hook 0–3 s:** pattern interrupt ("STOP!") + subsidi tak cukup + visual kontras (jarum minyak jatuh ke E dan semburan injector kotor vs bersih).
 - **Masalah dipadatkan** ke 3 simptom dalam satu babak dengan badge.
 - **Produk keluar awal** (~saat 20) dengan bukti dari poster.
 - **Cara guna 1 babak**, kemudian **harga + perbandingan kos overhaul + urgensi + beg kuning**.
@@ -32,7 +32,7 @@ Gaya visual: HUD hologram teal gelap, kereta X-ray, potongan setiap ~2.5 s, kata
 
 | # | Masa | VO | Tajuk di skrin | Visual |
 |---|---|---|---|---|
-| 1 | 0–3 s | STOP! Minyak RM300 sebulan pun tak cukup? | RM300 TAK CUKUP?! | Jarum minyak jatuh laju ke E, amaran merah berkelip |
+| 1 | 0–3 s | STOP! Minyak subsidi pun tak cukup sebulan? | SUBSIDI TAK CUKUP?! | Jarum minyak jatuh laju ke E, amaran merah berkelip |
 | 2 | 3–6 s | Bukan harga minyak masalahnya… injector korang yang dah tersumbat! | INJECTOR TERSUMBAT! | Macro injector kotor: semburan menitis, tak sekata |
 | 3 | 6–10 s | Pick up berat, enjin bergegar masa idle, minyak cepat kering! | 3 badge simptom | Kereta X-ray, enjin bergegar |
 | 4 | 10–13 s | Dah servis, dah tukar plug, tapi tetap sama? | DAH SERVIS PUN SAMA? | Plug dan kunci di atas meja, X merah |
@@ -52,4 +52,4 @@ Gaya visual: HUD hologram teal gelap, kereta X-ray, potongan setiap ~2.5 s, kata
 - Cara guna ikut label: perlu minyak berapa dalam tangki? Setiap berapa km? (Reference kata petrol RM30–40 dan setiap 5,000 km.)
 - "Ramai repeat order" mesti benar. Kalau tak pasti, tukar ke "Stok terhad".
 - "Octane booster / naikkan RON" (dari reference) tidak ada pada poster, jadi tidak digunakan.
-- Reference sebut "subsidi RM300": kuota subsidi BUDI95 dikira dalam liter, bukan ringgit, jadi skrip guna "minyak RM300 sebulan" (perbelanjaan).
+- Hook sebut "subsidi tak cukup" sahaja, tanpa angka liter atau ringgit (keputusan pengguna).
