@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s04-shk { position: absolute; inset: 0; }
+    #s04-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(160,60,255,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <div id="s04-shk"><div id="s04-bgw" class="bgw"><img id="s04-bg" class="bg" src="assets/img/s04.png" alt="" /></div><div class="shade-top"></div><div class="shade-bot"></div></div>
+    <div id="s04-hl" class="hl clip" data-start="0.2" data-duration="3.140" data-track-index="1"><div id="s04-hli" class="hl-inner" data-layout-allow-overflow style="font-size:77px"><div class="hl-line">DAH SERVIS,</div><div class="hl-line"><span class="acc-r">TETAP SAMA?</span></div></div></div>
+    <div id="s04-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s04-bgw", {scale: 1.2599999999999998, y: -90}, {scale: 1.14, y: -90, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s04-bgw", {scale: 1.22, y: -110, duration: 2.890, ease: "none"}, 0.45);
+    
+    tl.fromTo("#s04-hli", {opacity: 0, scale: 1.3, filter: "blur(12px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0.2);
+    tl.fromTo("#s04-hli", {x: 0}, {keyframes: [{x: -10, duration: 0.03}, {x: 8, duration: 0.03}, {x: -4, duration: 0.03}, {x: 0, duration: 0.03}]}, 0.42);
+    tl.to("#s04-hli", {opacity: 0, y: -12, duration: 0.14, ease: "power2.in"}, 3.170);
+    tl.fromTo("#s04-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s04"] = tl;
+  </script>
+</template>

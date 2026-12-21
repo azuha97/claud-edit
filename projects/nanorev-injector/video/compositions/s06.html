@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s06-shk { position: absolute; inset: 0; }
+    #s06-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(160,60,255,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div id="s06-shk"><div id="s06-bgw" class="bgw"><img id="s06-bg" class="bg" src="assets/img/s06.png" alt="" /></div><div class="shade-top"></div><div class="shade-bot"></div></div>
+    <div id="s06-hl" class="hl clip" data-start="0.2" data-duration="5.130" data-track-index="1"><div class="hl-stack" data-layout-allow-overflow data-layout-allow-overlap style="font-size:61px"><div id="s06-hler" class="hl-echo echo-r" data-layout-ignore><div class="hl-line">TOP OVERHAUL =</div><div class="hl-line"><span class="acc-r">RIBU-RIBU</span></div><div class="hl-line"><span class="acc-r">RINGGIT!</span></div></div><div id="s06-hlec" class="hl-echo echo-c" data-layout-ignore><div class="hl-line">TOP OVERHAUL =</div><div class="hl-line"><span class="acc-r">RIBU-RIBU</span></div><div class="hl-line"><span class="acc-r">RINGGIT!</span></div></div><div id="s06-hli" class="hl-inner" data-layout-allow-overflow><div class="hl-line"><span class="ch">T</span><span class="ch">O</span><span class="ch">P</span> <span class="ch">O</span><span class="ch">V</span><span class="ch">E</span><span class="ch">R</span><span class="ch">H</span><span class="ch">A</span><span class="ch">U</span><span class="ch">L</span> <span class="ch">=</span></div><div class="hl-line"><span class="acc-r"><span class="ch">R</span><span class="ch">I</span><span class="ch">B</span><span class="ch">U</span><span class="ch">-</span><span class="ch">R</span><span class="ch">I</span><span class="ch">B</span><span class="ch">U</span></span></div><div class="hl-line"><span class="acc-r"><span class="ch">R</span><span class="ch">I</span><span class="ch">N</span><span class="ch">G</span><span class="ch">G</span><span class="ch">I</span><span class="ch">T</span><span class="ch">!</span></span></div></div></div></div>
+    <div id="s06-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s06-bgw", {scale: 1.2599999999999998, y: -90}, {scale: 1.14, y: -90, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s06-bgw", {scale: 1.22, y: -110, duration: 4.880, ease: "none"}, 0.45);
+    tl.to("#s06-shk", {keyframes: [{x: -18, y: 6, duration: 0.04}, {x: 16, y: -8, duration: 0.04}, {x: -10, y: 4, duration: 0.04}, {x: 6, y: -2, duration: 0.04}, {x: 0, y: 0, duration: 0.05}]}, 4.480);
+    tl.fromTo("#s06-hli .ch", {opacity: 0, y: 16, filter: "blur(9px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, stagger: 0.022, ease: "power2.out"}, 0.2);
+    tl.set("#s06-hler", {opacity: 0, x: 0}, 0);
+    tl.to("#s06-hler", {keyframes: [{opacity: 0.85, x: -9, duration: 0.05}, {opacity: 0.35, x: 5, duration: 0.05}, {opacity: 0.7, x: -6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 0.609);
+    tl.to("#s06-hler", {keyframes: [{opacity: 0.85, x: -9, duration: 0.05}, {opacity: 0.35, x: 5, duration: 0.05}, {opacity: 0.7, x: -6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 3.091);
+    tl.set("#s06-hlec", {opacity: 0, x: 0}, 0);
+    tl.to("#s06-hlec", {keyframes: [{opacity: 0.85, x: 9, duration: 0.05}, {opacity: 0.35, x: -5, duration: 0.05}, {opacity: 0.7, x: 6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 0.609);
+    tl.to("#s06-hlec", {keyframes: [{opacity: 0.85, x: 9, duration: 0.05}, {opacity: 0.35, x: -5, duration: 0.05}, {opacity: 0.7, x: 6, duration: 0.05}, {opacity: 0, x: 0, duration: 0.1}]}, 3.091);
+    tl.fromTo("#s06-hli", {x: 0}, {keyframes: [{x: -8, duration: 0.03}, {x: 7, duration: 0.03}, {x: 0, duration: 0.03}]}, 3.091);
+    tl.to("#s06-hli", {opacity: 0, x: 14, filter: "blur(6px)", duration: 0.15, ease: "power2.in"}, 5.150);
+    tl.fromTo("#s06-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s09-shk { position: absolute; inset: 0; }
+    #s09-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(40,230,130,.55) 45%, transparent 80%); opacity: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div id="s09-shk"><div id="s09-bgw" class="bgw"><img style="filter: brightness(0.35) saturate(1.2)" id="s09-bg" class="bg" src="assets/img/s07.png" alt="" /></div><div class="shade-top"></div><div class="shade-bot"></div><div id="s09-sp0" class="spark" style="left:503px;top:797px;width:3.7px;height:3.7px"></div><div id="s09-sp1" class="spark" style="left:543px;top:1637px;width:3.4px;height:3.4px"></div><div id="s09-sp2" class="spark" style="left:81px;top:806px;width:6.5px;height:6.5px"></div><div id="s09-sp3" class="spark" style="left:197px;top:581px;width:3.6px;height:3.6px"></div><div id="s09-sp4" class="spark" style="left:630px;top:1439px;width:4.9px;height:4.9px"></div><div id="s09-sp5" class="spark" style="left:331px;top:1279px;width:6.6px;height:6.6px"></div><div id="s09-sp6" class="spark" style="left:307px;top:536px;width:4.4px;height:4.4px"></div><div id="s09-sp7" class="spark" style="left:926px;top:1607px;width:3.3px;height:3.3px"></div><div id="s09-sp8" class="spark" style="left:63px;top:880px;width:7.5px;height:7.5px"></div><div id="s09-sp9" class="spark" style="left:161px;top:1126px;width:7.5px;height:7.5px"></div><div id="s09-sp10" class="spark" style="left:124px;top:1064px;width:3.1px;height:3.1px"></div><div id="s09-sp11" class="spark" style="left:961px;top:872px;width:5.0px;height:5.0px"></div><div id="s09-sp12" class="spark" style="left:620px;top:476px;width:6.0px;height:6.0px"></div><div id="s09-sp13" class="spark" style="left:595px;top:1170px;width:3.7px;height:3.7px"></div><div id="s09-sp14" class="spark" style="left:1038px;top:394px;width:6.5px;height:6.5px"></div><div id="s09-sp15" class="spark" style="left:651px;top:269px;width:4.8px;height:4.8px"></div><div id="s09-sp16" class="spark" style="left:815px;top:339px;width:4.7px;height:4.7px"></div><div id="s09-sp17" class="spark" style="left:491px;top:843px;width:7.9px;height:7.9px"></div><div id="s09-sp18" class="spark" style="left:839px;top:726px;width:5.2px;height:5.2px"></div><div id="s09-sp19" class="spark" style="left:365px;top:342px;width:6.1px;height:6.1px"></div><div id="s09-sp20" class="spark" style="left:65px;top:1449px;width:7.0px;height:7.0px"></div><div id="s09-sp21" class="spark" style="left:288px;top:1380px;width:5.1px;height:5.1px"></div><div id="s09-sp22" class="spark" style="left:441px;top:797px;width:7.3px;height:7.3px"></div><div id="s09-sp23" class="spark" style="left:211px;top:1549px;width:4.3px;height:4.3px"></div><div id="s09-sp24" class="spark" style="left:213px;top:1714px;width:7.9px;height:7.9px"></div><div id="s09-sp25" class="spark" style="left:101px;top:534px;width:4.9px;height:4.9px"></div><div id="s09-sh" class="shield" style="left:330px;top:470px;width:420px;height:504px"><svg viewBox="0 0 100 120" style="width:100%;height:100%"><path d="M50 4 94 20v34c0 30-19 52-44 62C25 106 6 84 6 54V20Z" fill="#0b3a24" stroke="#39e27d" stroke-width="5"/><path d="M30 60l14 14 28-30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div id="s09-hl" class="hl clip" data-start="0.2" data-duration="2.090" data-track-index="1"><div id="s09-hli" class="hl-inner" data-layout-allow-overflow style="font-size:65px"><div class="hl-line">SELAMAT UNTUK</div><div class="hl-line"><span class="acc-gr">TURBO & GDI</span></div></div></div>
+    <div id="s09-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s09-bgw", {scale: 1.2599999999999998, y: -90}, {scale: 1.14, y: -90, duration: 0.45, ease: "power3.out"}, 0);
+    tl.to("#s09-bgw", {scale: 1.22, y: -110, duration: 1.840, ease: "none"}, 0.45);
+    tl.fromTo("#s09-sp0", {y: 0, opacity: 0}, {y: -383, opacity: 0.25, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp1", {y: 0, opacity: 0}, {y: -295, opacity: 0.65, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp2", {y: 0, opacity: 0}, {y: -267, opacity: 0.72, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp3", {y: 0, opacity: 0}, {y: -282, opacity: 0.85, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp4", {y: 0, opacity: 0}, {y: -349, opacity: 0.32, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp5", {y: 0, opacity: 0}, {y: -258, opacity: 0.31, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp6", {y: 0, opacity: 0}, {y: -367, opacity: 0.38, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp7", {y: 0, opacity: 0}, {y: -246, opacity: 0.57, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp8", {y: 0, opacity: 0}, {y: -171, opacity: 0.64, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp9", {y: 0, opacity: 0}, {y: -197, opacity: 0.26, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp10", {y: 0, opacity: 0}, {y: -164, opacity: 0.57, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp11", {y: 0, opacity: 0}, {y: -319, opacity: 0.31, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp12", {y: 0, opacity: 0}, {y: -408, opacity: 0.29, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp13", {y: 0, opacity: 0}, {y: -215, opacity: 0.90, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp14", {y: 0, opacity: 0}, {y: -406, opacity: 0.40, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp15", {y: 0, opacity: 0}, {y: -329, opacity: 0.63, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp16", {y: 0, opacity: 0}, {y: -382, opacity: 0.63, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp17", {y: 0, opacity: 0}, {y: -301, opacity: 0.26, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp18", {y: 0, opacity: 0}, {y: -200, opacity: 0.54, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp19", {y: 0, opacity: 0}, {y: -169, opacity: 0.76, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp20", {y: 0, opacity: 0}, {y: -279, opacity: 0.71, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp21", {y: 0, opacity: 0}, {y: -205, opacity: 0.88, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp22", {y: 0, opacity: 0}, {y: -243, opacity: 0.68, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp23", {y: 0, opacity: 0}, {y: -154, opacity: 0.88, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp24", {y: 0, opacity: 0}, {y: -310, opacity: 0.26, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sp25", {y: 0, opacity: 0}, {y: -311, opacity: 0.88, duration: 2.290, ease: "none"}, 0);
+    tl.fromTo("#s09-sh", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)"}, 0.050);
+    
+    tl.fromTo("#s09-hli", {opacity: 0, scale: 1.3, filter: "blur(12px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0.2);
+    tl.fromTo("#s09-hli", {x: 0}, {keyframes: [{x: -10, duration: 0.03}, {x: 8, duration: 0.03}, {x: -4, duration: 0.03}, {x: 0, duration: 0.03}]}, 0.42);
+    tl.to("#s09-hli", {opacity: 0, y: -12, duration: 0.14, ease: "power2.in"}, 2.120);
+    tl.fromTo("#s09-flash", {opacity: 0.55}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>
