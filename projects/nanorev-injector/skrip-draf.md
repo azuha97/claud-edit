@@ -42,14 +42,14 @@ Gaya visual: HUD hologram teal gelap, kereta X-ray, potongan setiap ~2.5 s, kata
 | 8 | 25–31 s | Formulasi Jerman, tiga kali kuasa pembersih, dan terbukti bersihkan lebih sembilan puluh peratus karbon, berdasarkan ujian! | ✅ 3 bukti dari poster | Botol + checklist muncul satu-satu |
 | 9 | 31–33 s | Selamat untuk enjin turbo dan GDI. | TURBO / GDI ✅ | Ikon perisai |
 | 10 | 33–37 s | Semburan injector kembali halus, pembakaran padu, pick up ringan semula! | PICK UP RINGAN! | Macro injector bersih: kabus halus sekata, kereta memecut |
-| 11 | 37–41 s | Cara guna senang je: tuang satu botol dalam tangki minyak, setiap lima ribu kilometer. Tak perlu buka satu skru pun! | TUANG 1 BOTOL / SETIAP 5,000 KM | Tuang botol ke muncung tangki |
-| 12 | 41–45 s | Satu botol cuma [HARGA], jauh lebih murah dari bayar top overhaul! | [HARGA] vs RM1000+ | Kad harga (gaya E3) |
-| 13 | 45–50 s | Stok cepat habis sebab ramai repeat order. Tekan beg kuning sekarang, sebelum kehabisan! | TEKAN BEG KUNING | Botol + beg kuning berdenyut |
+| 11 | 37–41 s | Cara guna senang je. Tuang satu botol terus dalam tangki minyak. Tak perlu buka satu skru pun! | TUANG 1 BOTOL KE TANGKI | Tuang botol ke muncung tangki |
+| 12 | 41–45 s | Dah lebih seribu repeat order! Harga promo pun gila-gila, jauh lebih murah dari top overhaul. | 1K+ REPEAT ORDER · ~~RM40~~ RM12.26 (-69%) · FREE SHIPPING | Kad harga (gaya E3) |
+| 13 | 45–50 s | Beli tiga, percuma satu! Tekan beg kuning sekarang, sebelum promo habis! | BELI 3 PERCUMA 1 · BELI 6 PERCUMA 2 · TEKAN BEG KUNING | 3+1 botol + beg kuning berdenyut |
 
-## 4. Perkara yang perlu disahkan sebelum siap
+## 4. Keputusan
 
-- Harga dan promosi (contoh: 1 botol RM__, 2 botol RM__, harga asal dicoret).
-- Cara guna ikut label: perlu minyak berapa dalam tangki? Setiap berapa km? (Reference kata petrol RM30–40 dan setiap 5,000 km.)
-- "Ramai repeat order" mesti benar. Kalau tak pasti, tukar ke "Stok terhad".
-- "Octane booster / naikkan RON" (dari reference) tidak ada pada poster, jadi tidak digunakan.
-- Hook sebut "subsidi tak cukup" sahaja, tanpa angka liter atau ringgit (keputusan pengguna).
+- Harga (tangkapan skrin TikTok Shop): 1 botol RM12.26, asal RM40 (-69%), free shipping; bundle beli 3 percuma 1, beli 6 percuma 2; "1K+ repurchases".
+- Harga tepat hanya di skrin, tidak disebut dalam VO, supaya mudah ditukar dan dirender semula jika harga berubah.
+- "Setiap 5,000 km" dan "petrol RM30–40 dalam tangki" tidak digunakan kerana belum disahkan dengan label.
+- "Octane booster / naikkan RON" tidak digunakan kerana tiada pada poster.
+- Hook sebut "subsidi tak cukup" sahaja, tanpa angka liter atau ringgit.
