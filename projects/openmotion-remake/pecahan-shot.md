@@ -39,7 +39,7 @@ Tuntutan 35 W, cas penuh sejam, 3-4 kali cas, RM200 dan 64% adalah milik produk 
 
 ## Remake NanoRev
 
-`output/nanorev-remake-v1.mp4`: 1080×1920, 30 fps, 35.8 s, 20 shot.
+`output/nanorev-remake-v2.mp4`: 1080×1920, 30 fps, 18 shot. **Guna v2.** Tuntutan "3X kuasa pembersih" dan ">90% karbon" dibuang daripada suara dan grafik kerana tiada bukti ujian; v1 masih mengandunginya, jangan post.
 
 - Bina semula: `python3 build.py && node render.cjs && python3 build.py mux`
 - Suara: VO Daud M sedia ada (`../nanorev-injector/assets/vo/vo.mp3`), dipotong semula dan dilajukan 1.1x.

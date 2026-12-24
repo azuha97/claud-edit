@@ -8,7 +8,7 @@ sys.path.insert(0, str(N)); import build_video as bv
 T = 1.10; FPS = 30
 # (mula, tamat) dalam VO penuh, dipotong pada senyap; julat token
 SEG = [(3.02,7.02,range(7,16)),(7.12,11.18,range(16,25)),(14.42,18.84,range(33,43)),(24.28,28.06,range(56,67)),
-       (28.18,34.80,range(67,81)),(37.28,41.62,range(87,96)),(43.06,47.03,range(100,113)),(47.05,50.60,range(113,122)),(52.66,57.05,range(128,138))]
+       (28.18,29.36,range(67,69)),(37.28,41.62,range(87,96)),(43.06,47.03,range(100,113)),(47.05,50.60,range(113,122)),(52.66,57.05,range(128,138))]
 def run(*a): subprocess.run(['ffmpeg','-v','error','-y',*map(str,a)],check=True)
 tr = json.loads((N/'video/assets/audio/transcript.json').read_text())
 words, off, pos = [], 0, {}
@@ -23,7 +23,7 @@ DUR = round(off/T+.25,2)
 CLIPS = {'injektor':('s02',.2,1),'kereta':('s03',.8,1),'tangki':('s01',0,1),'karbon':('s05',.6,1.3),'letup':('s07',.0,1.3),
          'semburan':('s10',.0,1),'tuang':('s11',.6,1.2),'plug':('s04',.8,1)}
 SFX = [('impact-bass-1',7,-9),('whoosh-short',9,-12),('glitch-1',11,-14),('impact-bass-2',15,-10),('whoosh',16,-12),('whoosh',18,-12),('whoosh',22,-12),
-       ('glitch-2',33,-14),('whoosh-short',37,-12),('riser',53,-20),('impact-bass-1',61,-7),('whoosh',63,-12),('pop',67,-9),('whoosh-short',69,-12),('impact-bass-2',77,-10),
+       ('glitch-2',33,-14),('whoosh-short',37,-12),('riser',53,-20),('impact-bass-1',61,-7),('whoosh',63,-12),('pop',67,-9),
        ('whoosh',87,-12),('whoosh-short',93,-12),('whoosh',100,-12),('glitch-1',107,-15),('pop',115,-8),('whoosh',118,-12),('impact-bass-2',121,-9),
        ('whoosh',128,-12),('pop',130,-8),('impact-bass-1',132,-9),('pop',133,-8)]
 if __name__=='__main__' and sys.argv[1:]!=['mux']:
@@ -44,4 +44,4 @@ if __name__=='__main__' and sys.argv[1:]!=['mux']:
     (W/'data.js').write_text('window.D='+json.dumps(dict(words=words,pos=pos,dur=DUR,fps=FPS,clips=n),ensure_ascii=False))
     print(DUR,n); print(' '.join(f'{i}:{w}@{t}' for t,w,i in words))
 elif __name__=='__main__':
-    run('-framerate',FPS,'-i',W/'f/%05d.jpg','-i',W/'audio.wav','-c:v','libx264','-crf',18,'-preset','slow','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',H/'output/nanorev-remake-v1.mp4')
+    run('-framerate',FPS,'-i',W/'f/%05d.jpg','-i',W/'audio.wav','-c:v','libx264','-crf',18,'-preset','slow','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',H/'output/nanorev-remake-v2.mp4')
