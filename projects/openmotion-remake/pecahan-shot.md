@@ -37,8 +37,12 @@ Hook nombor (0–4 s) → manfaat dan masalah (4–11 s) → reveal dan bukti (1
 
 Tuntutan 35 W, cas penuh sejam, 3-4 kali cas, RM200 dan 64% adalah milik produk rujukan. Ganti dengan angka sebenar produk sendiri.
 
-## Belum siap
+## Remake NanoRev
 
-- [ ] Log masuk OpenMotion
-- [ ] Logo, warna, font dan produk jenama
-- [ ] Bina semula dan eksport MP4 9:16
+`output/nanorev-remake-v1.mp4`: 1080×1920, 30 fps, 35.8 s, 20 shot.
+
+- Bina semula: `python3 build.py && node render.cjs && python3 build.py mux`
+- Suara: VO Daud M sedia ada (`../nanorev-injector/assets/vo/vo.mp3`), dipotong semula dan dilajukan 1.1x.
+- Visual: `assets/konsol.jpg` dijana OpenMotion; klip Google Flow dan botol dari `../nanorev-injector`. Tiada rakaman Handin digunakan.
+- Font: League Spartan. Logo dan warna diambil dari poster produk.
+- Harga (RM40, RM12.26, -69%) ada dalam `shots.js`; tukar di situ jika promo berubah.
